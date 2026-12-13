@@ -2,18 +2,18 @@
 // in-browser port of the gheimat-shenas backend (application/service/*, domain/*) at the revision named in index.html.
 // Play-only timing: question 10 s visible / 12.5 s arrival deadline; continue decisions are untimed.
 // Admitted payments resolve within 60 s from admission. Receipt-first admission,
-// Scenario B: at finish only, highest checkpoint = Plus demo code / 3 coins / 5 coins / gold demo card.
+// Yalda 1405: at finish only, the highest checkpoint pays 3 DigiCoin (same for every badge, as in the live game).
 // No record bonus or revive; 10 runs a day. Attendance remains independent.
 // DEMO ONLY: one account per browser (localStorage), DigiCoin SIMULATED in this page (start balance 950). Nothing is
 // charged or credited anywhere. A static page cannot verify the real backend or the real DigiCoin integration.
 
-import {REWARD_POLICY,finalCheckpoint} from './reward-policy.mjs?v=20261104-boot-fix-31';
-import { firstWeekCompletion, streakProgress, streakRewardForDay } from './streak-policy.mjs?v=20261104-boot-fix-31';
-import { campaignById, isDigitalProduct } from '../src/marketing-campaign.js?v=20261104-boot-fix-31';
-import { rememberReward, rewardHistoryView } from './reward-history.js?v=20261104-boot-fix-31';
+import {REWARD_POLICY,finalCheckpoint} from './reward-policy.mjs?v=20261213-yalda-1';
+import { firstWeekCompletion, streakProgress, streakRewardForDay } from './streak-policy.mjs?v=20261213-yalda-1';
+import { campaignById, isDigitalProduct } from '../src/marketing-campaign.js?v=20261213-yalda-1';
+import { rememberReward, rewardHistoryView } from './reward-history.js?v=20261213-yalda-1';
 const PREFIX = '/v1/gamification/price-expert';
 export const API_ORIGIN = 'https://play.invalid';   // never resolves: a call that escapes the interceptor fails, it reaches no server
-import {PLAYER_STORE,INITIAL_BALANCE,DAILY_ATTEMPTS} from '../src/player-profile.mjs?v=20261104-boot-fix-31';
+import {PLAYER_STORE,INITIAL_BALANCE,DAILY_ATTEMPTS} from '../src/player-profile.mjs?v=20261213-yalda-1';
 const STORE = PLAYER_STORE;
 
 // LaunchConfig.value() of gheimat-shenas (R-20, R-33, R-41, R-47, brief 2026-10-20, redesign 2026-10-21)
@@ -24,10 +24,10 @@ const CFG = {
  offerMs: null, offerAcceptMs: null, paymentResolutionMs: 60_000,
   inactivityMs: 180_000, offerActivationMs: 180_000, timeoutGraceMs: 1_000, checkpointAutoContinueMs: 5_000,
   checkpoints: [
-    { id: 'cp_5', requiredCorrect: 5, title: 'قیمت‌شناس', badgeAssetId: 'badge_5', reward: 0, rewardKind:'plus_code', percent: 50 },
-    { id: 'cp_10', requiredCorrect: 10, title: 'تریدر', badgeAssetId: 'badge_10', reward: 3, rewardKind:'supermarket_code', percent: 70 },
-    { id: 'cp_15', requiredCorrect: 15, title: 'بازاری', badgeAssetId: 'badge_15', reward: 5, rewardKind:'coin', percent: 90 },
-    { id: 'cp_20', requiredCorrect: 20, title: 'تاجر', badgeAssetId: 'badge_20', reward: 0, rewardKind:'gold_card', percent: 99 },
+    { id: 'cp_5', requiredCorrect: 5, title: 'هندونه‌شناس', badgeAssetId: 'badge_5', reward: 3, rewardKind:'coin', percent: 50 },
+    { id: 'cp_10', requiredCorrect: 10, title: 'انارشناس', badgeAssetId: 'badge_10', reward: 3, rewardKind:'coin', percent: 70 },
+    { id: 'cp_15', requiredCorrect: 15, title: 'سفره‌چین', badgeAssetId: 'badge_15', reward: 3, rewardKind:'coin', percent: 90 },
+    { id: 'cp_20', requiredCorrect: 20, title: 'میزبان چله', badgeAssetId: 'badge_20', reward: 3, rewardKind:'coin', percent: 99 },
   ],
   continueRule: { enabled: false, cost: 5, cap: 0 },
   recordReward: 0, recordRewardAbove: 20,
