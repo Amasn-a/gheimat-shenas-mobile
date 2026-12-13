@@ -29,12 +29,7 @@ export async function createShareCard({score,record=score,title,badgeAssetId,str
     c.drawImage(mark,540-180,520,360,360);
     c.fillStyle='#fff';c.font='900 46px Digikala';c.fillText(`نشان «${title}»`,540,950);y=990;
   }else{
-    // fade the art's crimson ground into the card, like the CSS mask on the screens
-    const w=860,h=Math.round(w*hero.height/hero.width),off=document.createElement('canvas');off.width=w;off.height=h;
-    const o=off.getContext('2d');o.drawImage(hero,0,0,w,h);o.globalCompositeOperation='destination-in';
-    const m=o.createRadialGradient(w/2,h*.52,0,w/2,h*.52,w*.5);m.addColorStop(0,'#000');m.addColorStop(.72,'#000');m.addColorStop(1,'rgba(0,0,0,0)');
-    o.save();o.translate(w/2,h*.52);o.scale(1,h/w*1.05);o.translate(-w/2,-h*.52);o.fillStyle=m;o.fillRect(-w,-h,3*w,3*h);o.restore();
-    c.drawImage(off,540-w/2,500);y=500+h;
+    const w=840,h=Math.round(w*hero.height/hero.width);c.drawImage(hero,540-w/2,520,w,h);y=520+h;
   }
   c.fillStyle='#d9e27c';number(c,score,540,y+200,250,600);
   c.font='850 50px Digikala';c.fillStyle='#fff';c.fillText('حدس درست',540,y+285);

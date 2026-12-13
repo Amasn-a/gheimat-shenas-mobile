@@ -133,8 +133,8 @@
    Yalda design v3 (PDF «GheimatShenas-Yalda-Design-v3», 2026-12-13): crimson Yalda hero cards with the Yalda art,
    crimson section headers, pink/cream product cards, crimson end screen. Badges keep the Yalda badge work above. */
 :root{--y3-crimson:radial-gradient(130% 85% at 50% 38%,#d4224b 0,#b8193f 45%,#8e1236 100%);--y3-stripes:repeating-linear-gradient(90deg,#ffffff07 0 16px,transparent 16px 32px)}
-/* the hero art is cut from the PDF on its crimson ground; a soft mask melts its edges into the card */
-.y-hero-art{display:block;width:100%;height:auto;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 60%,transparent 100%)}
+/* the hero art is a transparent cut-out of the PDF artwork */
+.y-hero-art{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 18px #5e0c2255)}
 .y-deco{position:relative;display:block;width:44px;height:4px;margin:4px auto 0;border-radius:4px;background:#d9e27c}
 .y-deco::before,.y-deco::after{content:'+';position:absolute;top:50%;transform:translateY(-52%);font:700 11px/1 sans-serif;color:#e9d98a}
 .y-deco::before{right:-14px}.y-deco::after{left:-14px}
@@ -244,3 +244,94 @@
 #app .y-end-main .p-result-deals>header h2{width:100%;text-align:right}
 #app .q-sheet.y-today h2{color:#7a1f36}
 @media(max-width:370px){#app .q-share-actions .q-btn{font-size:14px;padding-inline:8px}}
+
+/* =====================================================================================================
+   v3 fidelity pass: app chrome, stat cards, product cards and lists matched screen by screen to the PDF. */
+#app{--bar-surface:#fff9ed}
+#app .q-page,#app .m-shell,#app .h-home{background:#fff9ed}
+#app .m-header,#app .q-page>:is(.q-hdr,.l-header,.p-launch-header){background:#fff9ed!important;border-bottom:1px solid #efe4d0!important}
+#app :is(.m-header,.q-hdr,.l-header) :is(.q-iconbtn,.m-app-back,.m-help,.p-sound,button){background:transparent!important;box-shadow:none!important;border:0!important}
+#app .m-help svg{width:22px;height:22px}
+#app .m-brand>b,#app .q-hdr__t,#app .l-header h1{color:#20372d;font-weight:950}
+/* stat cards: icon on top, value, label */
+#app .m-quick>*{flex-direction:column!important;justify-content:center;align-items:center;text-align:center;gap:2px!important;background:#fffdf6;border:1px solid #efe4d0;border-radius:16px;padding:6px 4px!important}
+#app .m-quick>*>span:last-child{display:flex;flex-direction:column;align-items:center}
+#app .m-quick .m-quick-icon{background:none!important;width:22px;height:22px;box-shadow:none!important}
+#app .m-quick .m-quick-icon svg{width:20px;height:20px}
+#app .m-quick b{font-size:14px!important;font-weight:950;color:#20372d}
+#app .m-quick small{font-size:11px!important;color:#6b6f63}
+#app .m-quick>*:nth-child(2){background:#fbe8d8;border-color:#f3d6bd}
+#app .m-quick .m-icon-trophy{color:#b07a12}#app .m-quick .m-icon-flame{color:#e0482f}#app .m-quick .m-icon-chance{color:#8a6b1c}
+/* bottom nav */
+#app .m-bottom{background:#fff9ed;border-top:1px solid #efe4d0}
+#app .m-bottom>button{color:#5b5f55}
+#app .m-bottom>button[aria-current=page]{color:#8e1236;font-weight:900}
+/* splash type */
+.ps-splash h1,.ps-splash__brand{color:#fff6e6}
+.ps-splash .ps-splash__scene>.ps-splash__art{max-width:400px}
+.ps-splash__track{height:12px;border:1.5px solid #ffffff55;background:#6b0f28}
+/* home hero */
+#app .m-play h1,#app .m-play h1>span{color:#fff6e6}
+#app .m-play h1{font-size:36px}
+/* section headers: no light circle, «+ — +» ornament before the icon */
+#app :is(.m-section-heading--rewards,.m-section-heading--badges)::after{display:none}
+#app :is(.m-section-heading--rewards,.m-section-heading--badges) .m-section-art{border-radius:14px;width:48px;height:48px;position:relative}
+#app :is(.m-section-heading--rewards,.m-section-heading--badges) .m-section-art::after{content:'+ \2014 +';position:absolute;inset-inline-end:calc(100% + 8px);top:50%;transform:translateY(-50%);font:800 11px/1 sans-serif;color:#e9de8a;white-space:nowrap;letter-spacing:1px}
+/* rewards list straight on the page */
+#app .m-prizes{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#app .m-reward-coin img{display:none}
+#app .m-reward-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe38a,#f0b93a 60%,#d49a1f);box-shadow:inset 0 0 0 2px #e8a92b;display:grid;place-items:center}
+#app .m-reward-coin::after{content:'د';font:900 15px/1 Digikala,sans-serif;color:#9a6a08}
+#app .m-reward-value b{direction:ltr;unicode-bidi:isolate}
+#app .m-reward-list time{color:#5f665a}
+/* product cards: art straight on the card, bigger title, plain price */
+#app .p-game :is(.q-ref,.q-cmp){border-radius:22px!important}
+#app .p-game :is(.q-ref,.q-cmp) .q-img{border-radius:0!important;outline:0!important}
+#app .p-game :is(.q-ref__t,.q-cmp__t){font-size:17px!important;font-weight:950!important;line-height:1.55!important;color:#1f2b24}
+#app .p-game .q-price:not(.q-price--hidden){background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+#app .p-game .q-price:not(.q-price--hidden) b{font-size:20px;font-weight:950;color:#1f2b24}
+#app .p-game .q-price--hidden{display:inline-flex;width:auto!important;min-height:0!important;padding:3px 12px!important;border-radius:10px!important;background:#fff!important;border:1.5px solid #d9b9bd!important;font-size:12px!important}
+#app .p-game .q-price--hidden b{font-size:13px!important}
+/* the question box is its own block under the second card */
+#app .p-game .q-game__main>.q-decide{margin-top:10px;background:#f3efe4;border:1.5px solid #d9dcb3;border-radius:20px;padding:12px 10px 10px}
+#app .p-game .q-game__main>.q-decide>.p-question{background:none!important;border:0!important;padding:0 0 10px!important}
+#app .p-game .q-game__main>.q-decide>.p-question b{font-size:15px!important;font-weight:950}
+#app .p-game .q-ab{border-radius:14px!important;min-height:46px}
+/* practice coach */
+#app .l-tour{--y-scrim:#5c3b3fb0}
+#app .l-spotlight-ring{border-color:#c9d58f!important;box-shadow:0 0 0 9999px #6d4b4e99!important}
+#app .l-coach{background:#fff9ed!important}
+#app .l-coach h2{font-size:20px!important;color:#7a1f36}
+#app .l-tour .l-coach-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px}
+/* end: tighter crimson hero, 2-column seen products, Yalda pick */
+#app .y-end-art{width:min(74%,280px);max-height:170px}
+#app .y-end-art .y-hero-art{max-height:170px}
+#app .y-end-score{margin-top:0;font-size:34px;line-height:1.3}
+#app .y-end-main .end-product-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible!important}
+#app .y-end-main .end-product-grid>li{width:auto!important;min-width:0!important}
+#app .y-end-main .end-product-grid>li>button{width:100%;background:#fff;border:1px solid #ece4d6;border-radius:18px;padding:10px;text-align:right;position:relative}
+#app .y-end-main .end-product-grid>li.y-pick>button{background:#fdf1f0;border-color:#f0c9cf}
+#app .y-pick-tag{position:absolute;top:8px;left:8px;z-index:1;background:#fbe1e5;color:#8e1236;border:1px solid #f0c9cf;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:850}
+#app .y-end-main .end-product-discount{display:none}
+#app .y-end-main .end-product-empty{display:none}
+#app .y-end-main .end-product-art img{mix-blend-mode:multiply}
+/* the question box is now the main grid's last row: give it its natural height */
+#app .p-game .q-game__main:has(>.q-decide):not(:has(>.q-timer)){grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) auto!important}
+#app .p-game .q-game__main:has(>.q-decide):has(>.q-timer){grid-template-rows:minmax(0,1fr) var(--comparison-timer,52px) minmax(0,1.15fr) auto!important}
+#app .p-game .q-game__main>.q-decide{grid-row:auto!important;align-self:end;display:flex!important;flex-direction:column;gap:0}
+#app .p-game .q-game__main>.q-decide>.q-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#app .l-practice .q-cmp{grid-template-rows:1fr!important}
+#app .l-stage-1 .q-game__main>.q-decide{opacity:1}
+/* PDF play icon points right */
+#app .m-play-foot [data-act=start] svg{transform:none!important}
+#app .ps-splash h1,.ps-splash h1{font-size:clamp(38px,6.6vh,52px)}
+/* PDF dims behind sheets with a warm mauve, without blur */
+#app .q-scrim,#app .q-modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#4a33366e!important}
+/* play triangles point right, as in the PDF */
+#app :is([data-act=start],[data-act=reveal],[data-act=learn-practice],[data-act=play-again]) svg{transform:none!important}
+/* small-phone fixes: stat row fits icon+value+label; long names never push the price out; seen products stay 2-up */
+#app .m-shell:has(.m-quick){grid-template-rows:var(--appbar-height) 78px minmax(0,1fr) calc(70px + env(safe-area-inset-bottom))!important}
+#app .m-quick{height:auto!important;align-items:stretch}
+#app .p-game :is(.q-ref__t,.q-cmp__t){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(14px,4.3vw,17px)!important}
+#app .y-end-main .end-product-grid{grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important;width:100%!important;padding:0!important}
+#app .y-pick-tag{white-space:nowrap}

@@ -171,7 +171,7 @@ export function timer(o) {
       `<span class="q-timer__n q-timer__v${o.pop ? ' q-pop-once' : ''}" aria-hidden="true">${ICO(ic, 24)}</span></div>`;
   }
   const n = mode === 'idle' ? fa(10) : mode === 'zero' ? fa(0) : o.t;
-  const lab = { idle: 'کالای بعدیت داره میاد', run: 'ثانیه برای انتخابت', low: 'زود باش، وقت داره تموم می‌شه!', zero: 'زمان تموم شد', busy: 'در حال بررسی پاسخ…' }[mode];
+  const lab = { idle: 'کالای بعدیت داره میاد', run: 'زمان باقی‌مانده', low: 'زود باش، وقت داره تموم می‌شه!', zero: 'زمان تموم شد', busy: 'در حال بررسی پاسخ…' }[mode];
   const num = mode === 'busy' ? `<span class="q-timer__n">${SPIN}</span>` : `<b class="q-timer__n">${n}</b>`;
   const live = mode === 'run' || mode === 'low';
   return `<div class="q-timer is-${mode}" style="--p:${o.p ?? (mode === 'zero' ? 0 : 1)}" data-tour="timer" ${live ? 'role="timer" data-timer' : 'role="status"'} aria-label="${mode === 'idle' ? 'کالای بعدیت داره میاد؛ برای انتخاب بعدی ۱۰ ثانیه وقت داری' : mode === 'zero' ? lab : mode === 'busy' ? 'در حال بررسی پاسخ' : `${n} ${lab}`}">` +
@@ -205,8 +205,8 @@ export function cmpCard(card, st, revealedPrice, slow, decision='') {
     ? `<p class="q-price q-price--hidden"${mk('prc:' + k, 'text')}><b>؟</b><small>تومان</small><span class="pe-sr">قیمت مخفی</span></p>`
     : price(revealedPrice, ' q-price--reveal', mk('prc:' + k, 'text'));
   const hint = slow ? '<p class="q-cmp__hint">عکس در راهه؛ از روی اسم هم می‌تونی جواب بدی.</p>' : '';
-  return `<article class="q-cmp${cls}${decision?' p-cmp--answer':''}" aria-label="کالای دوم${st === 'hidden' ? '، قیمت مخفی' : `، ${money(revealedPrice)} تومان`}"${mk('card:' + k, 'frame')} data-tour="second">` +
-    `${img(card, true, st === 'hidden' ? 'q' : '')}<div class="p-cmp-info"><h2 class="q-cmp__t"${mk('ttl:' + k, 'text')}>${title(card.displayTitle)}</h2>${hint}${row}</div>${decision}</article>`;
+  return `<article class="q-cmp${cls}" aria-label="کالای دوم${st === 'hidden' ? '، قیمت مخفی' : `، ${money(revealedPrice)} تومان`}"${mk('card:' + k, 'frame')} data-tour="second">` +
+    `${img(card, true, st === 'hidden' ? 'q' : '')}<div class="p-cmp-info"><h2 class="q-cmp__t"${mk('ttl:' + k, 'text')}>${title(card.displayTitle)}</h2>${hint}${row}</div></article>${decision}`;
 }
 /**
  * Decision area: the prompt (or, after the server's verdict, the verdict in the same place) and the two answers at a
@@ -279,7 +279,7 @@ export const dealsOf = list => (list?.items || []).filter(p => productPrices(p).
  */
 /** Compact, truthful preview: at most three seen products, with a responsive remainder count. */
 function resultDeals(items){
- const slots=Array.from({length:Math.max(3,items.length)},(_,i)=>{const p=items[i];return p?`<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`:'<li class="end-product-empty" aria-hidden="true"></li>';}).join('');
+ const slots=Array.from({length:Math.max(3,items.length)},(_,i)=>{const p=items[i];return p?`<li${i===0?' class="y-pick"':''}><button data-act="open-product" data-link="${esc(p.link||'')}">${i===0?'<span class="y-pick-tag">🍉 منتخب یلدا</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`:'<li class="end-product-empty" aria-hidden="true"></li>';}).join('');
  return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2></header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
 }
 export function vEnd(m) {

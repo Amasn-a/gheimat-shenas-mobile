@@ -1,8 +1,8 @@
 import { fa, esc } from './fmt.js?v=20261213-yalda-1';
 export const TOUR_STEPS=[
  {target:'[data-tour="first"]',title:'این کالای اوله',copy:'قیمت و اسمش رو ببین.',next:'کالای دوم رو ببینیم'},
- {target:'[data-tour="second"]',title:'این کالای دومه',copy:'اسم و عکس کالای دوم رو می‌بینی.<br>حدس بزن از کالای اول گرون‌تره یا ارزون‌تر.',next:'بریم انتخاب کنیم'},
- {target:'[data-tour="answers"]',title:'حالا انتخاب کن',copy:'حالا بین این دو تا گزینه انتخاب کن.',next:''}
+ {target:'[data-tour="second"]',title:'این کالای دومه',include:'.q-decide',copy:'اسم و عکس کالای دوم رو می‌بینی.<br>حدس بزن از کالای اول گرون‌تره یا ارزون‌تر.',next:'بریم انتخاب کنیم'},
+ {target:'.q-decide',title:'حالا انتخاب کن',copy:'حالا بین این دو تا گزینه انتخاب کن.',next:''}
 ];
 export function tourMarkup(step,seconds,answerGuide=false,result=null){
   const t=TOUR_STEPS[step]||TOUR_STEPS[0],last=step===TOUR_STEPS.length-1;
