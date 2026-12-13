@@ -1156,7 +1156,7 @@ function tickLoop() {
         const tm = $('[data-timer]', root);
         if (tm) {
           tm.style.setProperty('--p', n.p);
-          if (tm.classList.contains('is-low') !== n.low) { tm.classList.toggle('is-low', n.low); tm.classList.toggle('is-run', !n.low); const l = tm.querySelector('.q-timer__l'); if (l) l.textContent = n.low ? 'زود باش، وقت داره تموم می‌شه!' : 'ثانیه برای انتخابت'; }
+          if (tm.classList.contains('is-low') !== n.low) { tm.classList.toggle('is-low', n.low); tm.classList.toggle('is-run', !n.low); const l = tm.querySelector('.q-timer__l'); if (l) l.textContent = n.low ? 'زود باش، وقت داره تموم می‌شه!' : 'زمان باقی‌مانده'; }
           const b = tm.querySelector('.q-timer__n'); if (b && b.textContent !== n.t) { b.textContent = n.t; tm.setAttribute('aria-label', `${n.t} ثانیه`); }
         }
         if(n.rem>0&&n.rem<=5000){const unit=n.rem<=3000?500:1000,bucket=Math.ceil(n.rem/unit),second=Math.ceil(n.rem/1000),pulse=q.lastPulse!==second;q.lastPulse=second;reactions.setUrgent(n.rem<=3000);reactions.react(n.rem<=3000?'urgent':'tick',{key:`${q.questionId}:${unit}:${bucket}`,haptics:feat('haptics')&&n.rem<=3000&&pulse});}
