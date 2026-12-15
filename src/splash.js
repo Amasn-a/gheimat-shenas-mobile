@@ -1,5 +1,5 @@
-import {SplashTiming} from './splash-timing.mjs?v=yalda-v9-2';
-import {loadingDots} from './entry-art.js?v=yalda-v9-2';
+import {SplashTiming} from './splash-timing.mjs?v=yalda-v9-3';
+import {loadingDots} from './entry-art.js?v=yalda-v9-3';
 /** UI only. Does not start a paid game, fetch questions or change game rules. */
 export function createPriceShenasSplash({mount=document.body,artUrl,minVisibleMs=2000}={}){
   const root=document.createElement('section');

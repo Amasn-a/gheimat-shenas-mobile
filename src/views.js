@@ -1,17 +1,17 @@
-import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=yalda-v9-2';
-import { GAME_URL } from './share-payload.mjs?v=yalda-v9-2';
-import { renderStreakSheet } from './streak-view.js?v=yalda-v9-2';
-import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=yalda-v9-2';
-import { soundControl } from './feedback.mjs?v=yalda-v9-2';
-import { entryArt, loadingDots } from './entry-art.js?v=yalda-v9-2';
-import { renderLearning } from './learning.js?v=yalda-v9-2';
-import { renderMobileHome } from './mobile-home.js?v=yalda-v9-2';
+import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=yalda-v9-3';
+import { GAME_URL } from './share-payload.mjs?v=yalda-v9-3';
+import { renderStreakSheet } from './streak-view.js?v=yalda-v9-3';
+import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=yalda-v9-3';
+import { soundControl } from './feedback.mjs?v=yalda-v9-3';
+import { entryArt, loadingDots } from './entry-art.js?v=yalda-v9-3';
+import { renderLearning } from './learning.js?v=yalda-v9-3';
+import { renderMobileHome } from './mobile-home.js?v=yalda-v9-3';
 // Screen markup of the redesign of 2026-10-21 (white base, Digikala red actions, badge family). Views are pure functions
 // of the view model: they never read the network or the clock. All text from data goes through esc()/title().
 // Direction rules (§2): back/close sit at the physical right (first in RTL DOM order) and point right. Inside a button the
 // icon is written before the label, so it sits at the label's right; the play triangle is mirrored to point at the label (owner 2026-10-25).
-import { I } from './icons.js?v=yalda-v9-2';
-import { fa, money, esc, title } from './fmt.js?v=yalda-v9-2';
+import { I } from './icons.js?v=yalda-v9-3';
+import { fa, money, esc, title } from './fmt.js?v=yalda-v9-3';
 
 const L = ' disabled aria-disabled="true"';
 const ICO = (k, s = 20) => I[k].replace('width="24" height="24"', `width="${s}" height="${s}"`);
@@ -19,8 +19,8 @@ const SPIN = '<span class="q-spin" aria-hidden="true"></span>';
 /** Official DigiCoin asset downloaded from Digikala's own static asset endpoint. */
 export const COIN = '<img class="q-coin" src="assets/digicoin-game.svg" width="24" height="23" alt="" aria-hidden="true">';
 export const TAG = '<img class="q-logomark" src="assets/game-logo.webp" width="40" height="56" alt="" aria-hidden="true">';
-// ?v=yalda-v9-2: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
-export const BADGE_SRC = id => `assets/yalda/${encodeURIComponent(id)}.webp?v=yalda-v9-2`;
+// ?v=yalda-v9-3: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
+export const BADGE_SRC = id => `assets/yalda/${encodeURIComponent(id)}.webp?v=yalda-v9-3`;
 export const BADGES = ['badge_5', 'badge_10', 'badge_15', 'badge_20'];
 /** A checkpoint's badge image; an unknown id (a checkpoint added later in A02) gets the badge of its position. */
 export const badgeId = (c, i) => BADGES.includes(c.badgeAssetId) ? c.badgeAssetId : BADGES[Math.min(BADGES.length - 1, Math.max(0, i))];
@@ -242,13 +242,8 @@ export function leaveSheet(m) {
 }
 
 // ---------------------------------------------------------------- G04 checkpoint celebration (§10)
-/**
- * Mounted once per (run, checkpoint) outside the re-rendered screen. Badge, «{title} رو گرفتی!»,
- * «{n} جواب درست دادی», the reward line only for a paying checkpoint, and one «ادامه بده». No countdown, no automatic
- * continue, no second «دریافت» step: the reward was registered by the server with the answer that crossed the line.
- */
-export function cpOverlay(c,index,reward,next) {
-  return `<div class="q-cp q-cp--compact tier-${index}" role="dialog" aria-modal="true" aria-labelledby="cp-t"><section class="p-checkpoint-card"><button class="modal-close q-iconbtn" data-act="cp-go" aria-label="بستن نشان">${I.x}</button>${badge(c,index,'q-cp__badge')}<h2 id="cp-t">نشان «${esc(c.title)}» رو گرفتی!</h2><p class="p-checkpoint-prize"><b>${rewardLabel(c)}</b><small>اگه این بالاترین نشانت تا پایان دست باشه، جایزه‌اش رو می‌گیری.</small></p><p class="b-prize-help">جایزهٔ نهایی رو در صفحهٔ «جوایز» می‌بینی.</p>${PRIMARY('ادامهٔ بازی',' data-act="cp-go"',I.fwd)}</section></div>`;
+export function cpOverlay(c,index) {
+  return `<div class="q-cp q-cp--compact tier-${index}" role="dialog" aria-modal="true" aria-labelledby="cp-t"><section class="p-checkpoint-card"><button class="modal-close q-iconbtn" data-act="cp-go" aria-label="بستن نشان">${I.x}</button>${badge(c,index,'q-cp__badge')}<h2 id="cp-t">نشان «${esc(c.title)}» رو گرفتی!</h2>${PRIMARY('ادامه بازی',' data-act="cp-go"',I.fwd)}</section></div>`;
 }
 
 // ---------------------------------------------------------------- G05/G06 end of a run (owner 2026-10-25)
@@ -272,24 +267,29 @@ export const dealsOf = list => (list?.items || []).filter(p => productPrices(p).
  * End screen 2 — the result. m: { title, score, best, newRecord, cp, cpIndex, better (percent or null), deals, dealsState,
  * note (payment message html), code, shareable, balance, toast }.
  */
-/** Compact, truthful preview: at most three seen products, with a responsive remainder count. */
-function resultDeals(items){
- const slots=items.map((p,i)=>{return `<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`;}).join('');
- return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2><button data-act="deals-end">مشاهدهٔ همه ${I.fwd}</button></header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
+/** Horizontal list of products seen in this hand. */
+function resultDeals(items, won){
+ const slots=items.map((p,i)=>{return `<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===(won?0:1)?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`;}).join('');
+ return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2>${won?'':`<button data-act="deals-end">مشاهدهٔ همه ${I.fwd}</button>`}</header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
+}
+function winPrize(m) {
+  const prize = m.finalReward;
+  const amount = prize?.kind === 'coin' ? prize.amount : prize ? 0 : m.reward?.amount;
+  const label = amount ? 'دیجی‌کوین این دست' : prize?.offer || (prize ? finalRewardLabel(prize) : m.rewardPending ? 'در حال دریافت نتیجه…' : rewardLabel(m.cp));
+  return `<button class="win-prize" data-act="result-rewards">${amount?'<img src="assets/digikala-reference/coin-flat.webp" alt="">':I.gift}<span>${esc(label)}</span><b>${amount?fa(amount):I.fwd}</b></button>`;
 }
 export function vEnd(m) {
-  const headline = m.newRecord?'<p class="b-record-note">رکوردت رو زدی!</p>':m.score>0&&m.score===m.previousRecord?'<p class="b-record-note is-equal">به رکوردت رسیدی!</p>':'';
-  const earned='';
-  const art = '<img class="yalda-finish" src="assets/yalda/result.webp" alt="">' + (m.cp ? `<img class="yalda-won" src="${BADGE_SRC(badgeId(m.cp,m.cpIndex))}" alt="${esc(m.cp.title)}">` : '');
+  const headline = m.cp?'':m.newRecord?'<p class="b-record-note">رکوردت رو زدی!</p>':m.score>0&&m.score===m.previousRecord?'<p class="b-record-note is-equal">به رکوردت رسیدی!</p>':'';
+  const art = m.cp ? badge(m.cp,m.cpIndex,'win-badge') : '<img class="yalda-finish" src="assets/yalda/result.webp" alt="">';
   const share = m.shareable;
-  const deals = resultDeals(m.deals || []);
-  const limit='';
-  return page(`q-end p-end${m.cp?' p-end--badge':''}${m.newRecord ? ' p-end--record' : ''}`, `<header class="q-hdr q-end__hd"><button class="q-iconbtn" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h2>این دست تموم شد</h2>${share?`<button class="q-iconbtn" data-act="share-result" aria-label="اشتراک‌گذاری نتیجه" ${m.sharing?'disabled aria-busy="true"':''}>${m.sharing?SPIN:I.share}</button>`:soundControl(m.soundOn!==false)}</header>` +
+  const deals = resultDeals(m.deals || [], !!m.cp);
+
+  return page(`q-end p-end${m.cp?' p-end--badge':''}${m.newRecord ? ' p-end--record' : ''}`, `<header class="q-hdr q-end__hd"><button class="q-iconbtn" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h2>${m.cp?'برنده شدی!':'این دست تموم شد'}</h2>${share?`<button class="q-iconbtn" data-act="share-result" aria-label="اشتراک‌گذاری نتیجه" ${m.sharing?'disabled aria-busy="true"':''}>${m.sharing?SPIN:I.share}</button>`:soundControl(m.soundOn!==false)}</header>` +
     `<main class="q-end__main"><section class="p-result" aria-label="نتیجه و رکورد">` +
-    `${headline}<div class="p-result-art" aria-hidden="true">${art}</div>${m.finalReward||m.rewardPending||m.reward?.amount>0?`<div class="b-final-award"><small>جایزهٔ این دست</small><b>${m.finalReward?finalRewardLabel(m.finalReward):m.reward?.amount>0?fa(m.reward.amount)+' دیجی‌کوین (قبلی)':m.rewardPending?'در حال دریافت نتیجه…':'بدون جایزه'}</b>${m.finalReward?`<span>${m.finalReward.kind==='coin'?m.finalReward.status==='succeeded'?'به موجودی اضافه شد':'واریز در حال پیگیریه':'کدت رو در صفحهٔ جوایز ببین'}</span>`:''}</div>` : ''}<div class="p-result-number"><b>${fa(m.score)}</b><span>حدس درست</span></div>` +
-    `<div class="p-result-stats"><div class="p-result-best"><span>بهترین رکوردت</span><b>${fa(m.best)}</b></div><button class="p-result-streak" data-act="result-streak" aria-label="مشاهدهٔ حضور روزانه"><span>حضور</span><b>${fa(m.streakDays||0)} <small>روز</small></b></button></div>${m.cp?`<p class="b-end-badge">بالاترین نشان این دست: ${esc(m.cp.title)}</p><button class="b-prizes-link" data-act="result-rewards">مشاهدهٔ جایزه در صفحهٔ جوایز ${I.fwd}</button>`:''}</section>` +
-    `${earned}${limit}${m.note || ''}${m.code || ''}${deals}</main>` +
-    `<footer class="q-end__foot">${Number.isFinite(m.playsLeft)?`<small>${fa(m.playsLeft)} شانس داری</small>`:''}${m.restarting?`<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>`:BTN('q-btn--primary','یه دست دیگه',' data-act="play-again"',I.play)}` +
+    `${headline}<div class="p-result-art" aria-hidden="true">${art}</div>${!m.cp&&(m.finalReward||m.rewardPending||m.reward?.amount>0)?`<div class="b-final-award"><small>جایزهٔ این دست</small><b>${m.finalReward?finalRewardLabel(m.finalReward):m.reward?.amount>0?fa(m.reward.amount)+' دیجی‌کوین (قبلی)':m.rewardPending?'در حال دریافت نتیجه…':'بدون جایزه'}</b>${m.finalReward?`<span>${m.finalReward.kind==='coin'?m.finalReward.status==='succeeded'?'به موجودی اضافه شد':'واریز در حال پیگیریه':'کدت رو در صفحهٔ جوایز ببین'}</span>`:''}</div>` : ''}<div class="p-result-number"><b>${fa(m.score)}</b><span>حدس درست</span></div>` +
+    `${m.cp?`<div class="win-best">بهترین رکورد: ${fa(m.best)}</div>${winPrize(m)}`:`<div class="p-result-stats"><div class="p-result-best"><span>بهترین رکوردت</span><b>${fa(m.best)}</b></div><button class="p-result-streak" data-act="result-streak" aria-label="مشاهدهٔ حضور روزانه"><span>حضور</span><b>${fa(m.streakDays||0)} <small>روز</small></b></button></div>`}</section>` +
+    `${m.note || ''}${m.code || ''}${deals}</main>` +
+    `<footer class="q-end__foot">${Number.isFinite(m.playsLeft)?`<small>${fa(m.playsLeft)} شانس داری</small>`:''}${m.restarting?`<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>`:BTN('q-btn--primary','یه دست دیگه',' data-act="play-again"',m.cp?I.refresh:I.play)}` +
     `${BTN('q-btn--secondary','بازگشت به خانه',' data-act="end-home"',I.home)}</footer>`,m.daily+toastHTML(m.toast));
 }
 /** G12.DEALS — the products the player has seen that are discounted now or pay DigiCoin back (data simulated in Play). */
