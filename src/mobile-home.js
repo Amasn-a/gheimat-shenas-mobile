@@ -1,8 +1,8 @@
-import {rewardLabel} from './reward-copy.mjs?v=20261104-boot-fix-31';
-import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=20261104-boot-fix-31';
-import {soundControl} from './feedback.mjs?v=20261104-boot-fix-31';
-import {I} from './icons.js?v=20261104-boot-fix-31';
-import {fa,esc} from './fmt.js?v=20261104-boot-fix-31';
+import {rewardLabel} from './reward-copy.mjs?v=yalda-v9-1';
+import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=yalda-v9-1';
+import {soundControl} from './feedback.mjs?v=yalda-v9-1';
+import {I} from './icons.js?v=yalda-v9-1';
+import {fa,esc} from './fmt.js?v=yalda-v9-1';
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const trophy=svg('<path d="M7 3h10v6c0 5-2 7-5 7s-5-2-5-7V3ZM7 5H3v4c0 3 2 5 5 5m9-9h4v4c0 3-2 5-5 5M12 17v4m-4 0h8"/>');
 const chart=svg('<path d="M4 20V4m0 16h16M8 16v-4m5 4V8m5 8V5"/>');
@@ -29,7 +29,7 @@ export function renderMobileHome(v,m,h){
  const exhausted=tab==='game'&&b.quota.playsLeft===0;
  const quotaBanner=exhausted?`<button class="m-quota-banner" data-act="digicoin-home" aria-label="شانس‌های امروزت تموم شد؛ برای گرفتن دیجی‌کوین بیشتر، بریم دیجی‌کوین"><img src="assets/quota-gift.svg" alt=""><span class="m-quota-copy"><b>شانس‌های امروزت تموم شد!</b><span>هنوز می‌تونی دیجی‌کوین بگیری</span><strong>بریم دیجی‌کوین ${I.fwd}</strong></span></button>`:'';
  let content='';
- if(tab==='game')content=`<section class="m-play" aria-labelledby="mobile-title"><div class="m-play-copy"><h1 id="mobile-title" tabindex="-1">گرون‌تره<br>یا <span>ارزون‌تر؟</span></h1></div><div class="m-stage" aria-hidden="true"><div class="m-orbit"></div><span class="m-float m-float-up">${I.up} گرون‌تره</span><img class="m-mascot" src="assets/brand-smile-v2.png" alt=""><span class="m-float m-float-down">${I.down} ارزون‌تره</span></div><div class="m-play-foot"><p class="m-play-line">حدس بزن، رکورد بزن، دیجی‌کوین بگیر!</p>${h.homeSheet(v,m)}</div></section>`;
+ if(tab==='game')content=`<section class="m-play" aria-labelledby="mobile-title"><div class="m-play-copy"><h1 id="mobile-title" tabindex="-1">گرون‌تره<br>یا <span>ارزون‌تر؟</span></h1></div><div class="m-stage" aria-hidden="true"><div class="m-orbit"></div><span class="m-float m-float-up">${I.up} گرون‌تره</span><img class="m-mascot" src="assets/yalda/car.webp" alt=""><span class="m-float m-float-down">${I.down} ارزون‌تره</span></div><div class="m-play-foot"><p class="m-play-line">حدس بزن، رکورد بزن، دیجی‌کوین بگیر!</p>${h.homeSheet(v,m)}</div></section>`;
  if(tab==='rewards'){
   const rows=history.items.map(r=>r.code?`<li class="b-code-reward"><span class="m-reward-coin">${I.gift}</span><div><b>${esc(r.title)}</b><small>کدت رو از همین‌جا کپی کن</small><code dir="ltr">${esc(r.code)}</code><button data-act="reward-copy" data-reward-id="${esc(r.id)}">کپی کد</button></div></li>`:`<li><span class="m-reward-coin">${h.COIN}</span><div><b>${esc(r.title)}</b><time>${new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',day:'numeric',month:'long'}).format(new Date(r.receivedAt))}</time></div><span class="m-reward-value"><b>+${fa(r.amount)}</b></span></li>`).join('');
   content=`<section class="m-panel m-prizes"><button class="m-daily-link" data-act="nav-streak">${flame}<span>${fa(daily?.streakDays||0)} روز حضور در بازی</span>${I.fwd}</button><p class="m-reward-policy">پایان هر دست فقط جایزهٔ بالاترین نشانت رو می‌گیری. جایزهٔ حضور روزانه جدا حساب می‌شه.</p><div class="m-list-heading"><h2>تاریخچهٔ دریافت‌ها</h2><span>${fa(history.items.length)} جایزه</span></div>${rows?`<ol class="m-reward-list">${rows}</ol>`:empty('اولین جایزه‌ات در راهه','با جواب‌های درست، نشان و جایزه بگیر.',I.gift,play)}</section>`;

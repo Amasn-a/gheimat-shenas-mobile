@@ -1,11 +1,11 @@
 // Play entry (GitHub Pages). This Play-only redesign intentionally diverges from gheimat-shenas (src/, styles/, fonts/). This file
 // does what the Super App and the backend do in production: it configures the host adapter for a plain browser and
 // answers the player's API calls with the in-browser demo server (play/server.js). Public entry: no configuration or developer controls.
-import { HAPTIC_PATTERNS } from '../src/feedback.mjs?v=20261104-boot-fix-31';
-import { buildSharePayload } from '../src/share-payload.mjs?v=20261104-boot-fix-31';
-import { splash, BOOT_ERROR } from '../src/launch.js?v=20261104-boot-fix-31';   // first: the splash mounts before anything else loads
-import { configureHost } from '../src/host.js?v=20261104-boot-fix-31';
-import { install, API_ORIGIN, setCatalog } from './server.js?v=20261104-boot-fix-31';
+import { HAPTIC_PATTERNS } from '../src/feedback.mjs?v=yalda-v9-1';
+import { buildSharePayload } from '../src/share-payload.mjs?v=yalda-v9-1';
+import { splash, BOOT_ERROR } from '../src/launch.js?v=yalda-v9-1';   // first: the splash mounts before anything else loads
+import { configureHost } from '../src/host.js?v=yalda-v9-1';
+import { install, API_ORIGIN, setCatalog } from './server.js?v=yalda-v9-1';
 
 const app = document.getElementById('app');
 const rev = document.documentElement.dataset.release || document.documentElement.dataset.source || '';
@@ -48,7 +48,7 @@ try {
 if (catalogLoaded) {
   try {
     install();
-    await import('../src/main.js?v=20261104-boot-fix-31');
+    await import('../src/main.js?v=yalda-v9-1');
   } catch (e) {
     console.error('Game startup failed', e);
     splash.showError(BOOT_ERROR, () => location.reload());

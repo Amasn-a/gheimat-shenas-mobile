@@ -1,22 +1,22 @@
-import {createJourney} from './journey.mjs?v=20261104-boot-fix-31';
-import { createFeedback, buttonCueFor } from './feedback.mjs?v=20261104-boot-fix-31';
-import { patchHTML } from './dom-patch.mjs?v=20261104-boot-fix-31';
+import {createJourney} from './journey.mjs?v=yalda-v9-1';
+import { createFeedback, buttonCueFor } from './feedback.mjs?v=yalda-v9-1';
+import { patchHTML } from './dom-patch.mjs?v=yalda-v9-1';
 // Player state controller: one authoritative store drives the DOM. Explicit view states with transition guards; run,
 // question and operation identities plus a generation counter make stale responses and timers harmless. The server
 // decides timing, results, money and rewards; this file only renders what the server said and sends guarded intents.
 // Entry: splash → home → first-start practice → explicit play; the loss screen is the one surface for a miss and the continue
 // of the same run; checkpoint rewards are registered with the answer that crosses them, the celebration only continues.
-import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=20261104-boot-fix-31';
-import { api, ApiError, newKey } from './api.js?v=20261104-boot-fix-31';
-import * as clock from './clock.js?v=20261104-boot-fix-31';
-import * as host from './host.js?v=20261104-boot-fix-31';
-import * as motion from './motion.js?v=20261104-boot-fix-31';
-import { DUR } from './durations.js?v=20261104-boot-fix-31';
-import * as V from './views.js?v=20261104-boot-fix-31';
-import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=20261104-boot-fix-31';
-import { createShareCard, GAME_URL } from './share.js?v=20261104-boot-fix-31';
-import { shareCaption, shareStats } from './share-payload.mjs?v=20261104-boot-fix-31';
-import { fa, untilInstant, title, esc } from './fmt.js?v=20261104-boot-fix-31';
+import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=yalda-v9-1';
+import { api, ApiError, newKey } from './api.js?v=yalda-v9-1';
+import * as clock from './clock.js?v=yalda-v9-1';
+import * as host from './host.js?v=yalda-v9-1';
+import * as motion from './motion.js?v=yalda-v9-1';
+import { DUR } from './durations.js?v=yalda-v9-1';
+import * as V from './views.js?v=yalda-v9-1';
+import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=yalda-v9-1';
+import { createShareCard, GAME_URL } from './share.js?v=yalda-v9-1';
+import { shareCaption, shareStats } from './share-payload.mjs?v=yalda-v9-1';
+import { fa, untilInstant, title, esc } from './fmt.js?v=yalda-v9-1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));

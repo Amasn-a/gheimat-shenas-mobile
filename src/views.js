@@ -1,17 +1,17 @@
-import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=20261104-boot-fix-31';
-import { GAME_URL } from './share-payload.mjs?v=20261104-boot-fix-31';
-import { renderStreakSheet } from './streak-view.js?v=20261104-boot-fix-31';
-import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=20261104-boot-fix-31';
-import { soundControl } from './feedback.mjs?v=20261104-boot-fix-31';
-import { entryArt, loadingDots } from './entry-art.js?v=20261104-boot-fix-31';
-import { renderLearning } from './learning.js?v=20261104-boot-fix-31';
-import { renderMobileHome } from './mobile-home.js?v=20261104-boot-fix-31';
+import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=yalda-v9-1';
+import { GAME_URL } from './share-payload.mjs?v=yalda-v9-1';
+import { renderStreakSheet } from './streak-view.js?v=yalda-v9-1';
+import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=yalda-v9-1';
+import { soundControl } from './feedback.mjs?v=yalda-v9-1';
+import { entryArt, loadingDots } from './entry-art.js?v=yalda-v9-1';
+import { renderLearning } from './learning.js?v=yalda-v9-1';
+import { renderMobileHome } from './mobile-home.js?v=yalda-v9-1';
 // Screen markup of the redesign of 2026-10-21 (white base, Digikala red actions, badge family). Views are pure functions
 // of the view model: they never read the network or the clock. All text from data goes through esc()/title().
 // Direction rules (§2): back/close sit at the physical right (first in RTL DOM order) and point right. Inside a button the
 // icon is written before the label, so it sits at the label's right; the play triangle is mirrored to point at the label (owner 2026-10-25).
-import { I } from './icons.js?v=20261104-boot-fix-31';
-import { fa, money, esc, title } from './fmt.js?v=20261104-boot-fix-31';
+import { I } from './icons.js?v=yalda-v9-1';
+import { fa, money, esc, title } from './fmt.js?v=yalda-v9-1';
 
 const L = ' disabled aria-disabled="true"';
 const ICO = (k, s = 20) => I[k].replace('width="24" height="24"', `width="${s}" height="${s}"`);
@@ -19,8 +19,8 @@ const SPIN = '<span class="q-spin" aria-hidden="true"></span>';
 /** Official DigiCoin asset downloaded from Digikala's own static asset endpoint. */
 export const COIN = '<img class="q-coin" src="assets/digicoin-game.svg" width="24" height="23" alt="" aria-hidden="true">';
 export const TAG = '<img class="q-logomark" src="assets/game-logo.webp" width="40" height="56" alt="" aria-hidden="true">';
-// ?v=20261104-boot-fix-31: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
-export const BADGE_SRC = id => `assets/badges/${encodeURIComponent(id)}.webp?v=20261104-boot-fix-31`;
+// ?v=yalda-v9-1: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
+export const BADGE_SRC = id => `assets/yalda/${encodeURIComponent(id)}.webp?v=yalda-v9-1`;
 export const BADGES = ['badge_5', 'badge_10', 'badge_15', 'badge_20'];
 /** A checkpoint's badge image; an unknown id (a checkpoint added later in A02) gets the badge of its position. */
 export const badgeId = (c, i) => BADGES.includes(c.badgeAssetId) ? c.badgeAssetId : BADGES[Math.min(BADGES.length - 1, Math.max(0, i))];
@@ -193,7 +193,7 @@ export function revealCard(state, lead) {
     : failed ? PRIMARY('دوباره امتحان کن', ' data-act="reveal" data-tour="reveal"', I.refresh)
     : `<button class="q-btn q-btn--primary q-btn--lead${state === 'count' ? ' is-counting' : ''}" data-act="reveal" data-tour="reveal" aria-label="نشان بده؛ کالای بعدی خودکار نشون داده می‌شه"${fill}>` +
       `<i class="q-btn__fill" aria-hidden="true"></i><i class="q-btn__i q-btn__i--play">${I.play}</i><span>نشان بده</span></button>`;
-  return `<section class="q-invite${failed ? ' is-failed' : ''}"${mk('slot', 'fade')} aria-labelledby="inv-t"><span class="q-invite__tag" aria-hidden="true">${TAG}</span><img class="p-ready-mascot" src="assets/brand-smile-v2.png" alt="" aria-hidden="true"><h2 id="inv-t">${t}</h2>${p ? `<p>${p}</p>` : ''}</section><div class="p-ready-action">${b}</div>`;
+  return `<section class="q-invite${failed ? ' is-failed' : ''}"${mk('slot', 'fade')} aria-labelledby="inv-t"><span class="q-invite__tag" aria-hidden="true">${TAG}</span><img class="p-ready-mascot" src="assets/yalda/scale.webp" alt="" aria-hidden="true"><h2 id="inv-t">${t}</h2>${p ? `<p>${p}</p>` : ''}</section><div class="p-ready-action">${b}</div>`;
 }
 /** Comparison product. Its price is never in the page before the answer; afterwards the server's revealed price fills the same row. */
 export function cmpCard(card, st, revealedPrice, slow, decision='') {
@@ -280,7 +280,7 @@ function resultDeals(items){
 export function vEnd(m) {
   const headline = m.newRecord?'<p class="b-record-note">رکوردت رو زدی!</p>':m.score>0&&m.score===m.previousRecord?'<p class="b-record-note is-equal">به رکوردت رسیدی!</p>':'';
   const earned='';
-  const art = m.cp ? `<img src="${BADGE_SRC(badgeId(m.cp,m.cpIndex))}" alt="نشان ${esc(m.cp.title)}">` : '<img src="assets/brand-smile-v2.png" alt="">';
+  const art = '<img class="yalda-finish" src="assets/yalda/result.webp" alt="">' + (m.cp ? `<img class="yalda-won" src="${BADGE_SRC(badgeId(m.cp,m.cpIndex))}" alt="${esc(m.cp.title)}">` : '');
   const share = m.shareable;
   const deals = resultDeals(m.deals || []);
   const limit='';

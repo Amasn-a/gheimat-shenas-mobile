@@ -1,5 +1,5 @@
-import {SplashTiming} from './splash-timing.mjs?v=20261104-boot-fix-31';
-import {entryArt,loadingDots} from './entry-art.js?v=20261104-boot-fix-31';
+import {SplashTiming} from './splash-timing.mjs?v=yalda-v9-1';
+import {loadingDots} from './entry-art.js?v=yalda-v9-1';
 /** UI only. Does not start a paid game, fetch questions or change game rules. */
 export function createPriceShenasSplash({mount=document.body,artUrl,minVisibleMs=2000}={}){
   const root=document.createElement('section');
@@ -7,7 +7,7 @@ export function createPriceShenasSplash({mount=document.body,artUrl,minVisibleMs
   root.setAttribute('aria-label','بارگذاری بازی قیمت شناس');root.setAttribute('aria-busy','true');
   root.innerHTML=`<div class="ps-splash__safe"><div class="ps-splash__stage">
     <header class="ps-splash__brand"><span class="ps-splash__brand-dot"></span> قیمت‌شناس</header>
-    <main class="ps-splash__scene"><span class="p-entry-kicker">شمّ اقتصادی‌ات رو به چالش بکش</span><h1>یه حدس<br><span>تا هیجان!</span></h1><div class="ps-splash__art">${entryArt(artUrl)}</div><p class="ps-splash__promise">مقایسه کن. رکورد بزن. جایزه بگیر.</p></main>
+    <main class="ps-splash__scene"><span class="p-entry-kicker">شمّ اقتصادی‌ات رو به چالش بکش</span><h1>یه حدس<br><span>تا هیجان!</span></h1><div class="ps-splash__art"><img class="p-energy__smile" src="${artUrl}" alt=""></div><p class="ps-splash__promise">مقایسه کن. رکورد بزن. جایزه بگیر.</p></main>
     <footer class="ps-splash__loader"><div class="ps-splash__track" role="progressbar" aria-label="آماده‌سازی بازی"><i class="ps-splash__fill"></i></div><div class="ps-splash__status">${loadingDots}<p class="ps-splash__label" role="status" aria-live="polite">داریم بازی رو آماده می‌کنیم…</p></div><div class="ps-splash__actions" hidden><button class="ps-splash__retry" type="button">تلاش دوباره</button></div><small>گرون‌تره یا ارزون‌تره؟</small></footer>
   </div></div>`;
   const find=n=>root.querySelector('.ps-splash__'+n);

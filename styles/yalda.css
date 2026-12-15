@@ -1,0 +1,65 @@
+/* Seasonal artwork is decorative. Keep all game controls and live scores in the DOM. */
+:root{--wine:#82041d;--berry:#ac0a2b;--parchment:#fffcf5;--plum:#431c22;--market:url("../assets/yalda/street.webp")}
+html body .ps-splash{background:linear-gradient(#490518,#83031c 38%,#650619 72%,#3e0413)!important;color:#fffaf0}
+html body .ps-splash::before,html body .ps-splash::after,.ps-splash .ps-splash__brand-dot,.ps-splash .ps-splash__scene h1 span::after{display:none}
+html body .ps-splash__stage{padding-inline:0!important;overflow:hidden}
+.ps-splash .ps-splash__loader{width:82%;margin:auto}
+.ps-splash :is(.ps-splash__brand,.ps-splash__scene h1,.ps-splash__scene h1 span,.ps-splash__promise,.ps-splash__loader small){color:#fffaf0!important}
+.ps-splash :is(.p-entry-kicker,.ps-splash__label){color:#ffda86!important;background:none!important;border:0!important}
+.ps-splash .ps-splash__track{background:#ffffff30!important;border:0!important}
+.ps-splash .ps-splash__fill,.ps-splash .p-loading-dots i{background:#ffcb46!important}
+html body .ps-splash .ps-splash__art{position:relative;width:100%!important;max-width:none!important;height:min(38dvh,405px)!important;min-height:0;flex:1 1 38vh;overflow:hidden;animation:none;background:var(--market) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
+html body .ps-splash__art .p-energy__smile{position:absolute;inset:auto 0 8%;width:100%;height:auto;max-height:86%;object-fit:contain;object-position:center bottom;animation:drive 2.18s linear both;filter:none}
+@keyframes drive{0%{transform:translateX(100%)}28%{transform:translateX(9%)}50%{transform:translateX(0)}72%{transform:translateX(-9%)}100%{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){html body .ps-splash__art .p-energy__smile{animation:none}}
+#app .m-app .m-play{background:linear-gradient(#af082b,#83031c 30%,#650619 70%,#8d041f)!important;color:white;isolation:isolate}
+#app .m-app .m-play :is(h1,h1 span,.m-play-line,.q-chances,.q-chances *):not(button){color:#fffaf0!important;text-shadow:none}
+#app .m-app .m-play::before,#app .m-app .m-play::after,#app .m-stage .m-orbit,#app .m-app .m-stage::after{display:none!important}
+#app .m-app .m-play .m-stage{position:relative;isolation:isolate;width:100%;max-width:none;background:none!important;overflow:hidden}
+#app .m-app .m-play .m-stage::before{content:"";position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;border:none;border-radius:0;transform:none;background:var(--market) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 17%,#000 84%,transparent)}
+#app .m-app .m-play .m-stage img.m-mascot{position:absolute;inset:auto 0 13%;width:100%;height:65%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:none;animation:none;filter:none}
+#app .m-app .m-stage .m-float{color:var(--plum);z-index:2}
+#app .m-app .m-stage .m-float-up{top:6%}
+#app .m-app .m-stage .m-float-down{bottom:4%}
+#app :is(.m-header,.l-header,.q-hdr,.m-bottom){background:white!important;color:var(--plum)}
+#app :is(.m-brand,.m-brand h1,.m-brand h2,.l-header h1,.q-hdr__t,.m-list-heading h2,.m-play-foot .q-btn--primary){color:var(--plum)!important}
+#app .m-app .m-bottom [aria-current] i{background:#ffedbf}
+#app .m-app .m-section-heading{background:linear-gradient(150deg,#b30d2e,#660519)!important;color:white!important}
+#app .m-section-heading :is(h1,svg){color:#fffaf0!important}
+#app .m-app .m-section-art{background:#ffffff22}
+#app .m-app .m-section-heading--rewards .m-section-art{background:url(../assets/yalda/basket.webp) center/contain no-repeat}
+#app .m-section-heading--rewards svg{visibility:hidden}
+#app :is(.m-badges .m-badge-grid>li,.l-outcome-badges li,.m-reward-list li){background:linear-gradient(white,#fff7e4)!important;box-shadow:inset 0 0 0 1px #ebdbc0}
+#app .m-badges .m-badge-grid>li:last-child{background:linear-gradient(white,#ffe5a1)!important}
+#app .m-badges .m-badge-grid img{filter:none!important;opacity:1!important}
+#app .m-app :is(.m-daily-link,.m-personal){background:#ffedbb!important;color:var(--plum)}
+#app .m-reward-list li{border-inline-end:3px solid var(--berry)}
+#app .m-prizes .m-empty-art{background:url(../assets/yalda/basket.webp) center/contain no-repeat!important;box-shadow:none}
+#app .m-prizes .m-empty-art>*{display:none}
+#app :is(.l-rule,.l-rule>button,.q-game .q-ref){background:#fff!important;color:var(--plum)}
+#app .p-game .q-cmp:not(.is-correct):not(.is-wrong){background:#f4f0e5}
+#app .p-game .p-question{background:#eae4d6;color:var(--plum)}
+#app .p-game :is(.q-ref__t,.q-cmp__t){color:var(--plum)}
+#app .p-end .p-result{background:linear-gradient(#b4082b,#960526 50%,#630319)!important;color:white;border-radius:18px}
+#app .p-end .p-result .p-result-art{position:relative;height:clamp(96px,17vh,160px);min-height:0;max-height:none;background:none}
+#app .p-end .p-result .p-result-art::before,#app .p-end .p-result .p-result-art::after{display:none}
+#app .p-end .p-result-art img.yalda-finish{width:100%;max-width:100%;max-height:none;height:100%;object-fit:contain;filter:none;animation:none;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent)}
+#app .p-result-art img.yalda-won{position:absolute;inset:4% 7% auto auto;width:33%;height:92%;object-fit:contain}
+#app .p-end .p-result :is(.p-result-number,.p-result-number *,.b-end-badge,.b-prizes-link){color:white!important}
+#app .p-end .p-result :is(.p-result-best,.p-result-streak,.b-final-award,.b-record-note){background:#fff4d9;color:var(--plum)}
+.ps-splash .ps-splash__promise{background:transparent}
+.ps-splash .ps-splash__scene{width:100%;max-width:100%}
+.ps-splash .ps-splash__stage{width:min(100%,500px)!important}
+#app .m-badges .m-personal::before{background:url(../assets/yalda/basket.webp) center/contain no-repeat!important;opacity:1}
+html body .ps-splash .ps-splash__stage{grid-template-columns:minmax(0,1fr);padding-inline:0!important}
+html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);padding-inline:0;max-width:none}
+#app .q-game.p-game .q-game__main :is(.q-invite,.q-cmp:not(.is-correct):not(.is-wrong)){background-color:#f4f0e5!important}
+#app .q-game.p-game .q-cmp .q-decide .p-question{background:#eae4d6!important;color:var(--plum)!important}
+#app .p-game button[data-act$="-lower"]:not([aria-pressed]):not(.is-truth):not(.is-dim){background:#cbe9dd!important;color:#163e34!important}
+#app .gu .q-btn--secondary,#app .q-end .q-end__foot .q-btn--secondary,#app .l-btn--secondary{background:#fffdf8!important;color:#76071d!important;border-color:#9b2840!important}
+#app .p-game .q-hdr .q-hdr__t,#app .q-end .q-end__hd h2{color:var(--plum)}
+#app .m-badges .m-personal::after{opacity:0}
+#app .m-app .m-play-foot button.q-btn--primary,#app .q-end .q-btn--primary{box-shadow:0 3px 0 #713515!important;border-color:#a86421!important}
+@media(max-height:620px){
+ html body .ps-splash .ps-splash__scene .ps-splash__art{height:100%!important;max-height:100%;aspect-ratio:auto}
+}
