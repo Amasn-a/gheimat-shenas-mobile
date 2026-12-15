@@ -217,3 +217,21 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
  #app .q-page.p-end .q-end__foot{gap:4px;padding:4px 10px}
  #app .q-page.p-end .end-product-grid button{grid-template-rows:55px 32px auto;padding:6px}
 }
+
+/* Keep the empty history illustration and action clear of both headings. */
+#app .m-app .m-main .m-prizes .m-empty--illustrated{min-height:max-content;flex-shrink:0}
+@media(max-height:680px){
+ #app .m-app .m-main .m-prizes:has(.m-empty--illustrated){padding:10px;gap:8px;height:auto;min-height:0}
+ #app .m-app .m-prizes .m-empty--illustrated{gap:6px;padding:6px 0 10px}
+ #app .m-app .m-prizes .m-empty--illustrated>.m-empty-art{width:12dvh;height:12dvh;padding:0}
+ #app .m-app .m-prizes .m-empty--illustrated>button{min-height:44px;padding-block:7px}
+ #app .m-app .m-badges .m-badge-grid>li>img{height:11dvh}
+ #app .l-guide .l-outcome-badges li img{height:8dvh}
+ #app .l-guide .l-outcome-badges li{padding:3px}
+}
+@media(max-height:680px){
+ #app .l-guide.l-overview .l-main{padding-block:4px;gap:5px}
+ #app .l-guide .l-steps,#app .l-guide .l-outcome-badges{row-gap:4px}
+ #app .l-guide .l-overview-lead{line-height:1.5}
+ #app .l-guide .l-outcome-badges li{gap:0;padding:2px}
+}
