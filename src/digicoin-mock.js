@@ -1,4 +1,4 @@
-import {PLAYER_STORE,INITIAL_BALANCE} from './player-profile.mjs?v=yalda-v9-3';
+import {PLAYER_STORE,INITIAL_BALANCE} from './player-profile.mjs?v=yalda-v9-5';
 // Presentation-only host mock. It reads the prototype's balance, never changes
 // game progress, quota, rewards, authentication or the real DigiCoin account.
 const app=document.getElementById('mock-app');

@@ -1,6 +1,6 @@
 // Launch splash (mobile visual language): shown on every page boot, never between questions or on internal navigation.
 // Imported first by play/boot.js so it mounts before anything else; main.js reuses the same instance (one module = one splash).
-import { createPriceShenasSplash } from './splash.js?v=yalda-v9-3';
+import { createPriceShenasSplash } from './splash.js?v=yalda-v9-5';
 
 // A partially cached/uploaded release can evaluate this module under two URLs.
 // One document must still own exactly one overlay and one inert lock.

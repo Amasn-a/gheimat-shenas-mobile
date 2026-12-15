@@ -1,8 +1,25 @@
-import {rewardLabel} from './reward-copy.mjs?v=yalda-v9-3';
-import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=yalda-v9-3';
-import {soundControl} from './feedback.mjs?v=yalda-v9-3';
-import {I} from './icons.js?v=yalda-v9-3';
-import {fa,esc} from './fmt.js?v=yalda-v9-3';
+import {rewardLabel} from './reward-copy.mjs?v=yalda-v9-5';
+import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=yalda-v9-5';
+import {soundControl} from './feedback.mjs?v=yalda-v9-5';
+import {I} from './icons.js?v=yalda-v9-5';
+import {fa,esc} from './fmt.js?v=yalda-v9-5';
+// Four crates from the same preloaded campaign illustration, in its native coordinates.
+// The rack stays with the car. The final frame restores the uncut image at each seam.
+const homePaykan = `<svg class="m-mascot" viewBox="0 0 1800 675" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+  <defs>
+    <image id="yalda-car" href="assets/yalda/car.webp" width="1800" height="675"/>
+    <clipPath id="yalda-base"><path d="M0 118H1800V675H0Z"/></clipPath>
+    <clipPath id="yalda-melons"><path d="M650 0H851L883 38L876 84H881V119H650Z"/></clipPath>
+    <clipPath id="yalda-fruit"><path d="M851 0H1020L1001 47L1018 85V119H880V84H875L882 38Z"/></clipPath>
+    <clipPath id="yalda-herbs"><path d="M1019 0H1112L1150 85V119H1017V85L1000 47Z"/></clipPath>
+    <clipPath id="yalda-bread"><path d="M1111 0H1370V119H1149V85Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#yalda-base)"><use href="#yalda-car"/></g>
+  <g class="roof-load" clip-path="url(#yalda-melons)"><use href="#yalda-car"/></g>
+  <g class="roof-load" clip-path="url(#yalda-fruit)"><use href="#yalda-car"/></g>
+  <g class="roof-load" clip-path="url(#yalda-herbs)"><use href="#yalda-car"/></g>
+  <g class="roof-load" clip-path="url(#yalda-bread)"><use href="#yalda-car"/></g>
+</svg>`;
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const trophy=svg('<path d="M7 3h10v6c0 5-2 7-5 7s-5-2-5-7V3ZM7 5H3v4c0 3 2 5 5 5m9-9h4v4c0 3-2 5-5 5M12 17v4m-4 0h8"/>');
 const chart=svg('<path d="M4 20V4m0 16h16M8 16v-4m5 4V8m5 8V5"/>');
@@ -29,7 +46,7 @@ export function renderMobileHome(v,m,h){
  const exhausted=tab==='game'&&b.quota.playsLeft===0;
  const quotaBanner=exhausted?`<button class="m-quota-banner" data-act="digicoin-home" aria-label="شانس‌های امروزت تموم شد؛ برای گرفتن دیجی‌کوین بیشتر، بریم دیجی‌کوین"><img src="assets/quota-gift.svg" alt=""><span class="m-quota-copy"><b>شانس‌های امروزت تموم شد!</b><span>هنوز می‌تونی دیجی‌کوین بگیری</span><strong>بریم دیجی‌کوین ${I.fwd}</strong></span></button>`:'';
  let content='';
- if(tab==='game')content=`<section class="m-play" aria-labelledby="mobile-title"><div class="m-play-copy"><h1 id="mobile-title" tabindex="-1">گرون‌تره<br>یا <span>ارزون‌تر؟</span></h1></div><div class="m-stage" aria-hidden="true"><div class="m-orbit"></div><span class="m-float m-float-up">${I.up} گرون‌تره</span><img class="m-mascot" src="assets/yalda/car.webp" alt=""><span class="m-float m-float-down">${I.down} ارزون‌تره</span></div><div class="m-play-foot"><p class="m-play-line">حدس بزن، رکورد بزن، دیجی‌کوین بگیر!</p>${h.homeSheet(v,m)}</div></section>`;
+ if(tab==='game')content=`<section class="m-play" aria-labelledby="mobile-title"><div class="m-play-copy"><h1 id="mobile-title" tabindex="-1">گرون‌تره<br>یا <span>ارزون‌تر؟</span></h1></div><div class="m-stage" aria-hidden="true"><div class="m-orbit"></div><span class="m-float m-float-up">${I.up} گرون‌تره</span>${homePaykan}<span class="m-float m-float-down">${I.down} ارزون‌تره</span></div><div class="m-play-foot"><p class="m-play-line">حدس بزن، رکورد بزن، دیجی‌کوین بگیر!</p>${h.homeSheet(v,m)}</div></section>`;
  if(tab==='rewards'){
   const rows=history.items.map(r=>r.code?`<li class="b-code-reward"><span class="m-reward-coin">${I.gift}</span><div><b>${esc(r.title)}</b><small>کدت رو از همین‌جا کپی کن</small><code dir="ltr">${esc(r.code)}</code><button data-act="reward-copy" data-reward-id="${esc(r.id)}">کپی کد</button></div></li>`:`<li><span class="m-reward-coin">${h.COIN}</span><div><b>${esc(r.title)}</b><time>${new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',day:'numeric',month:'long'}).format(new Date(r.receivedAt))}</time></div><span class="m-reward-value"><b>+${fa(r.amount)}</b></span></li>`).join('');
   content=`<section class="m-panel m-prizes"><button class="m-daily-link" data-act="today"><span aria-hidden="true">★</span><span>جوایز امروز</span>${I.fwd}</button><div class="m-list-heading"><h2>تاریخچهٔ دریافت‌ها</h2><span>${fa(history.items.length)} جایزه</span></div>${rows?`<ol class="m-reward-list">${rows}</ol>`:empty('اولین جایزه‌ات در راهه','با جواب‌های درست، نشان و جایزه بگیر.',I.gift,play)}</section>`;

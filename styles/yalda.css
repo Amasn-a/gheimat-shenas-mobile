@@ -21,7 +21,7 @@ html body .ps-splash__art .y-car .p-energy__smile{position:static;width:100%;hei
 #app .m-app .m-play::before,#app .m-app .m-play::after,#app .m-stage .m-orbit,#app .m-app .m-stage::after{display:none!important}
 #app .m-app .m-play .m-stage{position:relative;isolation:isolate;width:100%;max-width:none;background:none!important;overflow:hidden}
 #app .m-app .m-play .m-stage::before{content:"";position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;border:none;border-radius:0;transform:none;background:var(--market) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 17%,#000 84%,transparent)}
-#app .m-app .m-play .m-stage img.m-mascot{position:absolute;inset:auto 0 13%;width:100%;height:65%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:none;animation:none;filter:none}
+#app .m-app .m-play .m-stage svg.m-mascot{position:absolute;inset:auto 0 13%;width:100%;height:65%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:none;animation:none;filter:none}
 #app .m-app .m-stage .m-float{color:var(--plum);z-index:2}
 #app .m-app .m-stage .m-float-up{top:6%}
 #app .m-app .m-stage .m-float-down{bottom:4%}
@@ -82,7 +82,7 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
 #app .m-app .m-stage .m-float{background:#fffdf4}
 #app .m-app .m-stage .m-float-down{background:#ffefc7}
 #app .m-app .m-play-foot .q-btn__i--play{transform:scaleX(-1)}
-#app .m-app .m-play .m-stage img.m-mascot{bottom:12%}
+#app .m-app .m-play .m-stage svg.m-mascot{bottom:12%}
 #app .m-app .m-shell .m-bottom{background:var(--parchment)!important;border-color:#e8dbcb}
 #app .m-bottom [aria-current=page] .m-nav-icon{background:#f3e6d4;color:var(--wine);box-shadow:none}
 #app .m-section-heading:before,#app .m-section-heading:after{display:none}
@@ -191,7 +191,7 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
  #app .m-app .m-shell .m-header{height:52px;min-height:52px}
  #app .m-app .m-shell .m-quick>*{min-height:52px;gap:0;padding:1px}
  #app .m-app .m-play-copy h1{font-size:24px}
- #app .m-app .m-play .m-stage img.m-mascot{height:58%;bottom:18%}
+ #app .m-app .m-play .m-stage svg.m-mascot{height:58%;bottom:18%}
  #app .y-today header{padding:24px 0 6px}
  #app .q-modal .q-share .q-share-preview{height:34dvh}
  #app .q-modal .q-share{gap:6px;padding-block:14px}
@@ -316,3 +316,23 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
 #app .p-game .q-cmp .q-decide .q-ans .q-ab:nth-child(2):not([class*="is-"]){background:#fffdf7!important;border-color:#a75742!important;color:var(--wine)!important;box-shadow:0 3px #85332c}
 #app .p-game .q-cmp .q-decide .q-ans .q-ab:first-child:not([class*="is-"]){background:#ffda60!important;border-color:#be7419!important;color:var(--plum)!important;box-shadow:0 3px #834311}
 #app .p-game .l-step-track .is-done{background:var(--berry)}
+
+/* The street clips falling groceries, while the SVG leaves room above its viewBox. */
+#app .m-stage svg.m-mascot{overflow:visible;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .m-stage .roof-load{opacity:0}
+ body:not(:has(.ps-splash)) .m-stage .roof-load{
+   animation:load-paykan .6s both;
+   animation-delay:var(--drop,.38s)
+ }
+ .roof-load:nth-of-type(3){--drop:.62s}
+ .roof-load:nth-of-type(4){--drop:.86s}
+ .roof-load:nth-of-type(5){--drop:1.1s}
+}
+@keyframes load-paykan{
+ 0%{opacity:0;transform:translateY(-236px);animation-timing-function:ease-in}
+ 25%{opacity:1}
+ 62%{opacity:1;transform:translateY(0);animation-timing-function:ease-out}
+ 78%{transform:translateY(-23px);animation-timing-function:ease-in}
+ 100%{opacity:1;transform:translateY(0)}
+}
