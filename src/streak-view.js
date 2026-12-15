@@ -1,5 +1,5 @@
-import {fa} from './fmt.js?v=20261213-yalda-1';
-import {I} from './icons.js?v=20261213-yalda-1';
+import {fa} from './fmt.js?v=20261104-boot-fix-31';
+import {I} from './icons.js?v=20261104-boot-fix-31';
 // The calendar follows the current uninterrupted streak, never the last seven wall-clock dates.
 export function streakCells(d){
  const count=Math.max(0,Math.floor(Number(d.schedule?.streakDays??d.streakDays)||0));

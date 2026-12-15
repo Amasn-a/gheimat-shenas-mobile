@@ -1,39 +1,42 @@
-// Current-run score leads, as on the live share card.
-import { fa } from './fmt.js?v=20261213-yalda-1';
-import { BADGES, BADGE_SRC } from './views.js?v=20261213-yalda-1';
-import { GAME_URL, SHARE_SIZE, shareStats } from './share-payload.mjs?v=20261213-yalda-1';
+// Current-run score leads; personal best is secondary, with a playable QR.
+import { fa } from './fmt.js?v=20261104-boot-fix-31';
+import { BADGES, BADGE_SRC } from './views.js?v=20261104-boot-fix-31';
+import { GAME_URL, SHARE_SIZE, shareStats, shareRecordLabel } from './share-payload.mjs?v=20261104-boot-fix-31';
 export { GAME_URL };
 const load=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});
 const rounded=(c,x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=3;c.stroke();}};
 function number(c,value,x,y,maxSize,width){let size=maxSize;const text=fa(value);do{c.font=`950 ${size}px Digikala`;if(c.measureText(text).width<=width)break;size-=2;}while(size>32);c.fillText(text,x,y);}
-// Yalda design v3 share card: crimson Story with a thin inner frame, the Yalda art, the score in lime and a challenge
-// line, all inside the Story-safe middle of 1080×1920. A badge earned this run replaces the art and its name is printed.
 export async function createShareCard({score,record=score,title,badgeAssetId,streakDays=0}){
   ({score,record}=shareStats(score,record));
   await document.fonts.load('900 48px Digikala');
-  const badge=title&&BADGES.includes(badgeAssetId);
-  const [hero,mark]=await Promise.all([load('assets/yalda/yalda-hero.webp'),badge?load(BADGE_SRC(badgeAssetId)).catch(()=>null):null]);
+  const [mascot,mark,logo,qr]=await Promise.all([load('assets/brand-smile-v2.png'),title&&BADGES.includes(badgeAssetId)?load(BADGE_SRC(badgeAssetId)).catch(()=>null):null,load('assets/digikala-logo.svg'),load('assets/share-qr.png')]);
   const canvas=document.createElement('canvas');canvas.width=SHARE_SIZE.width;canvas.height=SHARE_SIZE.height;
   const c=canvas.getContext('2d');
-  const bg=c.createRadialGradient(540,820,60,540,900,1150);bg.addColorStop(0,'#d4224b');bg.addColorStop(.5,'#b8193f');bg.addColorStop(1,'#7f1030');
-  c.fillStyle=bg;c.fillRect(0,0,1080,1920);
-  c.fillStyle='rgba(255,255,255,.028)';for(let x=0;x<1080;x+=72)c.fillRect(x,0,36,1920);
-  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=3;c.beginPath();c.roundRect(48,48,984,1824,46);c.stroke();
-  c.direction='rtl';c.textAlign='center';
-  c.fillStyle='#fff';c.font='950 72px Digikala';c.fillText('قیمت‌شناس',540,380);
-  c.font='750 34px Digikala';c.fillStyle='#ffe3e8';c.fillText('امتیاز این دست من',540,440);
-  let y;
-  if(mark){
-    const glow=c.createRadialGradient(540,700,20,540,700,240);glow.addColorStop(0,'rgba(255,214,90,.5)');glow.addColorStop(1,'rgba(255,214,90,0)');
-    c.fillStyle=glow;c.beginPath();c.arc(540,700,240,0,Math.PI*2);c.fill();
-    c.drawImage(mark,540-180,520,360,360);
-    c.fillStyle='#fff';c.font='900 46px Digikala';c.fillText(`نشان «${title}»`,540,950);y=990;
-  }else{
-    const w=840,h=Math.round(w*hero.height/hero.width);c.drawImage(hero,540-w/2,520,w,h);y=520+h;
-  }
-  c.fillStyle='#d9e27c';number(c,score,540,y+200,250,600);
-  c.font='850 50px Digikala';c.fillStyle='#fff';c.fillText('حدس درست',540,y+285);
-  c.font='950 58px Digikala';c.fillText('فکر می‌کنی بیشتر می‌زنی؟',540,y+450);
-  c.font='650 34px Digikala';c.fillStyle='#ffe3e8';c.fillText('بیا قیمت‌شناس بازی کنیم!',540,y+515);
+  rounded(c,0,0,1080,1920,0,'#fffaf0');
+  c.fillStyle='#dce0cb';for(let x=20;x<1080;x+=32)for(let y=20;y<1920;y+=32){c.beginPath();c.arc(x,y,1.5,0,Math.PI*2);c.fill();}
+  c.fillStyle='#d9edcf';c.beginPath();c.arc(1020,70,245,0,Math.PI*2);c.fill();
+  c.fillStyle='#ffe5a5';c.beginPath();c.arc(0,1870,245,0,Math.PI*2);c.fill();
+  rounded(c,38,38,1004,1844,54,'#fffaf090','#bec8ad');
+  // Keep key content clear of the top and bottom Story interface areas.
+  c.drawImage(logo,375,240,330,86);
+  c.direction='rtl';c.textAlign='center';c.fillStyle='#233f35';c.font='950 68px Digikala';c.fillText('قیمت‌شناس',540,422);
+  c.font='600 30px Digikala';c.fillStyle='#687b5b';c.fillText('گرون‌تره یا ارزون‌تر؟',540,475);
+  rounded(c,90,500,900,860,46,'#d6edbf','#4f7045');
+  rounded(c,330,532,420,60,30,'#fffaf0');c.fillStyle='#324c2e';c.font='850 30px Digikala';c.fillText('امتیاز این دست من',540,573);
+  const artSize=mark?360:320;c.drawImage(mark||mascot,540-artSize/2,600,artSize,artSize);
+  rounded(c,235,977,610,140,30,'#ffcf43','#536b3e');
+  c.fillStyle='#233f35';number(c,score,540,1082,112,540);
+  rounded(c,185,1140,710,180,24,'#fffaf0','#b4c99f');
+  const recordMessage=shareRecordLabel(score,record);
+  if(recordMessage){c.font='900 43px Digikala';c.fillStyle='#355433';c.fillText(recordMessage,540,1202);}
+  else{c.font='750 30px Digikala';c.fillStyle='#405b36';c.fillText('بهترین رکوردم',665,1202);c.fillStyle='#233f35';number(c,record,354,1207,52,230);}
+  c.beginPath();c.moveTo(225,1230);c.lineTo(855,1230);c.strokeStyle='#d2ddc8';c.lineWidth=2;c.stroke();
+  c.font='750 30px Digikala';c.fillStyle='#405b36';c.fillText('استریکم',665,1286);
+  c.font='900 42px Digikala';c.fillStyle='#233f35';c.fillText(`${fa(Math.max(0,Math.trunc(Number(streakDays)||0)))} روز`,354,1288,270);
+  c.font='900 43px Digikala';c.fillStyle='#233f35';c.fillText('تو چند امتیاز می‌گیری؟',540,1446);
+  rounded(c,100,1490,880,290,34,'#fffdf7','#d7dfca');
+  c.imageSmoothingEnabled=false;c.drawImage(qr,686,1509,252,252);c.imageSmoothingEnabled=true;
+  c.fillStyle='#233f35';c.font='900 40px Digikala';c.fillText('نوبت توئه!',380,1580);
+  c.font='650 28px Digikala';c.fillStyle='#485c3f';c.fillText('اسکن کن و وارد بازی شو',380,1664);
   return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
 }

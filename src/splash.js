@@ -1,14 +1,14 @@
-import {SplashTiming} from './splash-timing.mjs?v=20261213-yalda-1';
-import {loadingDots} from './entry-art.js?v=20261213-yalda-1';
+import {SplashTiming} from './splash-timing.mjs?v=20261104-boot-fix-31';
+import {entryArt,loadingDots} from './entry-art.js?v=20261104-boot-fix-31';
 /** UI only. Does not start a paid game, fetch questions or change game rules. */
 export function createPriceShenasSplash({mount=document.body,artUrl,minVisibleMs=2000}={}){
   const root=document.createElement('section');
   root.className='ps-splash';root.lang='fa';root.dir='rtl';
   root.setAttribute('aria-label','بارگذاری بازی قیمت شناس');root.setAttribute('aria-busy','true');
   root.innerHTML=`<div class="ps-splash__safe"><div class="ps-splash__stage">
-    <header class="ps-splash__brand">قیمت‌شناس</header>
-    <main class="ps-splash__scene"><h1>یه حدس<br><span>تا هیجان!</span></h1><span class="y-deco" aria-hidden="true"></span><div class="ps-splash__art"><img class="y-hero-art" src="${artUrl}" alt="" width="710" height="490"></div><p class="ps-splash__promise">مقایسه کن، رکورد بزن، جایزه بگیر.</p></main>
-    <footer class="ps-splash__loader"><div class="ps-splash__track" role="progressbar" aria-label="آماده‌سازی بازی"><i class="ps-splash__fill"></i></div><div class="ps-splash__status">${loadingDots}<p class="ps-splash__label" role="status" aria-live="polite">داریم بازی رو آماده می‌کنیم…</p></div><div class="ps-splash__actions" hidden><button class="ps-splash__retry" type="button">تلاش دوباره</button></div></footer>
+    <header class="ps-splash__brand"><span class="ps-splash__brand-dot"></span> قیمت‌شناس</header>
+    <main class="ps-splash__scene"><span class="p-entry-kicker">شمّ اقتصادی‌ات رو به چالش بکش</span><h1>یه حدس<br><span>تا هیجان!</span></h1><div class="ps-splash__art">${entryArt(artUrl)}</div><p class="ps-splash__promise">مقایسه کن. رکورد بزن. جایزه بگیر.</p></main>
+    <footer class="ps-splash__loader"><div class="ps-splash__track" role="progressbar" aria-label="آماده‌سازی بازی"><i class="ps-splash__fill"></i></div><div class="ps-splash__status">${loadingDots}<p class="ps-splash__label" role="status" aria-live="polite">داریم بازی رو آماده می‌کنیم…</p></div><div class="ps-splash__actions" hidden><button class="ps-splash__retry" type="button">تلاش دوباره</button></div><small>گرون‌تره یا ارزون‌تره؟</small></footer>
   </div></div>`;
   const find=n=>root.querySelector('.ps-splash__'+n);
   const track=find('track'),label=find('label'),actions=find('actions'),retry=find('retry');
@@ -48,8 +48,8 @@ export function createPriceShenasSplash({mount=document.body,artUrl,minVisibleMs
   }
   frame=requestAnimationFrame(loop);
   // CSS and text are sufficient to render the launch; artwork is decorative and never blocks boot.
-  const art=root.querySelector('.y-hero-art');
-  art?.addEventListener('error',()=>{art.hidden=true;});
+  const art=root.querySelector('.p-energy__smile');
+  art.addEventListener('error',()=>{art.hidden=true;art.parentElement.classList.add('p-energy--fallback');});
   const ready=new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(!removed){painted=true;timing.pause();}resolve();
   })));
