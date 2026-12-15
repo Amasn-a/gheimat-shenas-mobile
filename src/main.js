@@ -1,6 +1,6 @@
 // Play starts immediately. Self-hosted font loading must never block the game indefinitely.
-import { init, boot } from './game.js?v=20261213-yalda-1';
-import { gate, nextBoot } from './launch.js?v=20261213-yalda-1';
+import { init, boot } from './game.js?v=20261104-boot-fix-31';
+import { gate, nextBoot } from './launch.js?v=20261104-boot-fix-31';
 document.documentElement.setAttribute('data-theme','light');
 document.documentElement.classList.add('fonts-ready');
 const app = document.getElementById('app');

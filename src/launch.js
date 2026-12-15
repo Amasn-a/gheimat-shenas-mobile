@@ -1,12 +1,12 @@
 // Launch splash (mobile visual language): shown on every page boot, never between questions or on internal navigation.
 // Imported first by play/boot.js so it mounts before anything else; main.js reuses the same instance (one module = one splash).
-import { createPriceShenasSplash } from './splash.js?v=20261213-yalda-1';
+import { createPriceShenasSplash } from './splash.js?v=20261104-boot-fix-31';
 
 // A partially cached/uploaded release can evaluate this module under two URLs.
 // One document must still own exactly one overlay and one inert lock.
 const splashKey = Symbol.for('gheimat-shenas.launch-splash');
 export const splash = document[splashKey] ||= createPriceShenasSplash({
-  artUrl: new URL('../assets/yalda/yalda-hero.webp', import.meta.url).href,
+  artUrl: new URL('../assets/brand-smile-v2.png', import.meta.url).href,
   minVisibleMs: 2000,
 });
 

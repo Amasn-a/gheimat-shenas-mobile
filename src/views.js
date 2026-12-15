@@ -1,17 +1,17 @@
-import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=20261213-yalda-1';
-import { GAME_URL } from './share-payload.mjs?v=20261213-yalda-1';
-import { renderStreakSheet } from './streak-view.js?v=20261213-yalda-1';
-import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=20261213-yalda-1';
-import { soundControl } from './feedback.mjs?v=20261213-yalda-1';
-import { entryArt, loadingDots } from './entry-art.js?v=20261213-yalda-1';
-import { renderLearning } from './learning.js?v=20261213-yalda-1';
-import { renderMobileHome } from './mobile-home.js?v=20261213-yalda-1';
+import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=20261104-boot-fix-31';
+import { GAME_URL } from './share-payload.mjs?v=20261104-boot-fix-31';
+import { renderStreakSheet } from './streak-view.js?v=20261104-boot-fix-31';
+import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=20261104-boot-fix-31';
+import { soundControl } from './feedback.mjs?v=20261104-boot-fix-31';
+import { entryArt, loadingDots } from './entry-art.js?v=20261104-boot-fix-31';
+import { renderLearning } from './learning.js?v=20261104-boot-fix-31';
+import { renderMobileHome } from './mobile-home.js?v=20261104-boot-fix-31';
 // Screen markup of the redesign of 2026-10-21 (white base, Digikala red actions, badge family). Views are pure functions
 // of the view model: they never read the network or the clock. All text from data goes through esc()/title().
 // Direction rules (§2): back/close sit at the physical right (first in RTL DOM order) and point right. Inside a button the
 // icon is written before the label, so it sits at the label's right; the play triangle is mirrored to point at the label (owner 2026-10-25).
-import { I } from './icons.js?v=20261213-yalda-1';
-import { fa, money, esc, title } from './fmt.js?v=20261213-yalda-1';
+import { I } from './icons.js?v=20261104-boot-fix-31';
+import { fa, money, esc, title } from './fmt.js?v=20261104-boot-fix-31';
 
 const L = ' disabled aria-disabled="true"';
 const ICO = (k, s = 20) => I[k].replace('width="24" height="24"', `width="${s}" height="${s}"`);
@@ -19,17 +19,15 @@ const SPIN = '<span class="q-spin" aria-hidden="true"></span>';
 /** Official DigiCoin asset downloaded from Digikala's own static asset endpoint. */
 export const COIN = '<img class="q-coin" src="assets/digicoin-game.svg" width="24" height="23" alt="" aria-hidden="true">';
 export const TAG = '<img class="q-logomark" src="assets/game-logo.webp" width="40" height="56" alt="" aria-hidden="true">';
-// Yalda 1405 badges: the art has no name painted in, so every badge view prints the title as text; `locked` is the grey art.
-// ?v= busts the cache of the old badges, which reused these file names.
-export const BADGE_SRC = (id, locked = false) => `assets/badges/${encodeURIComponent(id)}${locked ? '-locked' : ''}.webp?v=20261213-yalda-1`;
+// ?v=20261104-boot-fix-31: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
+export const BADGE_SRC = id => `assets/badges/${encodeURIComponent(id)}.webp?v=20261104-boot-fix-31`;
 export const BADGES = ['badge_5', 'badge_10', 'badge_15', 'badge_20'];
 /** A checkpoint's badge image; an unknown id (a checkpoint added later in A02) gets the badge of its position. */
 export const badgeId = (c, i) => BADGES.includes(c.badgeAssetId) ? c.badgeAssetId : BADGES[Math.min(BADGES.length - 1, Math.max(0, i))];
-export const TIER = [['#c07a52', '#f8e9dc'], ['#9a86c4', '#f0ebf8'], ['#c9a14a', '#f8eed3'], ['#7fa06a', '#e8eedd']];   // Yalda badge frames: copper, silver-lilac, gold, gold-green
-/** Tier class of a badge position, for the tinted Yalda cards (y-tier-0…3). */
-export const tierOf = i => `y-tier-${Math.min(TIER.length - 1, Math.max(0, i))}`;
-/** Badge art only; callers print the title next to it (the Yalda art has no name in it). The square slot is reserved before
- *  the image loads; a failed image leaves a quiet tile with the title as text, so it is never an unexplained blank. */
+export const TIER = [['#087f73', '#edf9f5'], ['#3457d5', '#eff3ff'], ['#b96813', '#fff6e9'], ['#7950bf', '#f6f0ff']];   // badge manifest accents
+/** Badge (owner 2026-10-25, badges-v3): the art carries its own title, so there is no frame, no white plate and no name
+ *  caption; the title is the image's alt text. The square slot is reserved before the image loads; a failed image leaves a
+ *  quiet tile with the title as text, so it is never an unexplained blank. */
 export function badge(c, i, cls = '', threshold = false) {
   const [a, t] = TIER[Math.min(TIER.length - 1, Math.max(0, i))];
   return `<figure class="q-badgecard ${cls}" style="--badge-accent:${a};--badge-tint:${t}"><span class="q-badgecard__art" data-title="${esc(c.title)}"><img src="${BADGE_SRC(badgeId(c, i))}" width="512" height="512" alt="${esc(c.title)}" decoding="async"></span>` +
@@ -156,7 +154,7 @@ export function checkpointProgress(score,cps){
 }
 export function track(score,cps){
  const p=checkpointProgress(score,cps),label=`${fa(score)} جواب درست؛ ${fa(p.next.requiredCorrect-score)} جواب تا ${p.next.progressOnly?'هدف '+fa(p.next.requiredCorrect):'چک‌پوینت '+esc(p.next.title)}`;
- return `<div class="q-track${p.fire?' is-fire':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${p.span}" aria-valuenow="${Math.min(p.value,p.span)}" aria-label="${label}"><div class="p-track-heading" aria-hidden="true"><span>${p.next.progressOnly?`${fa(p.next.requiredCorrect-score)} جواب تا هدف بعدی: ${fa(p.next.requiredCorrect)}`:`${fa(p.next.requiredCorrect-score)} جواب کم داری تا ${esc(p.next.title)}`}</span><small>${p.fire?'روی دور رکوردی!':p.next.progressOnly?'':rewardLabel(p.next)+' جایزه'}</small></div><div class="q-track__line"><i style="--f:${p.f.toFixed(4)}"></i>${p.fire?'<span class="p-track-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#f05b22" d="M13 1c1 8 8 9 8 15a9 9 0 0 1-18 0c0-4 2-7 6-10-1 5 1 6 2 4 2-3 2-6 2-9Z"/><path fill="#ffce43" d="M12 12c-1 4-4 4-4 7a4 4 0 0 0 8 0c0-3-3-4-4-7Z"/></svg></span>':''}</div></div>`;
+ return `<div class="q-track${p.fire?' is-fire':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${p.span}" aria-valuenow="${Math.min(p.value,p.span)}" aria-label="${label}"><div class="p-track-heading" aria-hidden="true"><span>${p.next.progressOnly?`${fa(p.next.requiredCorrect-score)} جواب تا هدف بعدی: ${fa(p.next.requiredCorrect)}`:`${fa(p.next.requiredCorrect-score)} جواب کم داری تا ${esc(p.next.title)}`}</span><small>${p.fire?'روی دور رکوردی!':rewardLabel(p.next)}</small></div><div class="q-track__line"><i style="--f:${p.f.toFixed(4)}"></i>${p.fire?'<span class="p-track-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#f05b22" d="M13 1c1 8 8 9 8 15a9 9 0 0 1-18 0c0-4 2-7 6-10-1 5 1 6 2 4 2-3 2-6 2-9Z"/><path fill="#ffce43" d="M12 12c-1 4-4 4-4 7a4 4 0 0 0 8 0c0-3-3-4-4-7Z"/></svg></span>':''}</div></div>`;
 }
 /**
  * Timer plate above the products (§7): the words on the right, the seconds on the left in a pulsing cap, no bar.
@@ -171,7 +169,7 @@ export function timer(o) {
       `<span class="q-timer__n q-timer__v${o.pop ? ' q-pop-once' : ''}" aria-hidden="true">${ICO(ic, 24)}</span></div>`;
   }
   const n = mode === 'idle' ? fa(10) : mode === 'zero' ? fa(0) : o.t;
-  const lab = { idle: 'کالای بعدیت داره میاد', run: 'زمان باقی‌مانده', low: 'زود باش، وقت داره تموم می‌شه!', zero: 'زمان تموم شد', busy: 'در حال بررسی پاسخ…' }[mode];
+  const lab = { idle: 'کالای بعدیت داره میاد', run: 'ثانیه برای انتخابت', low: 'زود باش، وقت داره تموم می‌شه!', zero: 'زمان تموم شد', busy: 'در حال بررسی پاسخ…' }[mode];
   const num = mode === 'busy' ? `<span class="q-timer__n">${SPIN}</span>` : `<b class="q-timer__n">${n}</b>`;
   const live = mode === 'run' || mode === 'low';
   return `<div class="q-timer is-${mode}" style="--p:${o.p ?? (mode === 'zero' ? 0 : 1)}" data-tour="timer" ${live ? 'role="timer" data-timer' : 'role="status"'} aria-label="${mode === 'idle' ? 'کالای بعدیت داره میاد؛ برای انتخاب بعدی ۱۰ ثانیه وقت داری' : mode === 'zero' ? lab : mode === 'busy' ? 'در حال بررسی پاسخ' : `${n} ${lab}`}">` +
@@ -195,7 +193,7 @@ export function revealCard(state, lead) {
     : failed ? PRIMARY('دوباره امتحان کن', ' data-act="reveal" data-tour="reveal"', I.refresh)
     : `<button class="q-btn q-btn--primary q-btn--lead${state === 'count' ? ' is-counting' : ''}" data-act="reveal" data-tour="reveal" aria-label="نشان بده؛ کالای بعدی خودکار نشون داده می‌شه"${fill}>` +
       `<i class="q-btn__fill" aria-hidden="true"></i><i class="q-btn__i q-btn__i--play">${I.play}</i><span>نشان بده</span></button>`;
-  return `<section class="q-invite${failed ? ' is-failed' : ''}"${mk('slot', 'fade')} aria-labelledby="inv-t"><span class="q-invite__tag" aria-hidden="true">${TAG}</span><img class="p-ready-mascot y-hero-art" src="assets/yalda/yalda-hero.webp" alt="" aria-hidden="true"><h2 id="inv-t">${t}</h2>${p ? `<p>${p}</p>` : ''}</section><div class="p-ready-action">${b}</div>`;
+  return `<section class="q-invite${failed ? ' is-failed' : ''}"${mk('slot', 'fade')} aria-labelledby="inv-t"><span class="q-invite__tag" aria-hidden="true">${TAG}</span><img class="p-ready-mascot" src="assets/brand-smile-v2.png" alt="" aria-hidden="true"><h2 id="inv-t">${t}</h2>${p ? `<p>${p}</p>` : ''}</section><div class="p-ready-action">${b}</div>`;
 }
 /** Comparison product. Its price is never in the page before the answer; afterwards the server's revealed price fills the same row. */
 export function cmpCard(card, st, revealedPrice, slow, decision='') {
@@ -205,8 +203,8 @@ export function cmpCard(card, st, revealedPrice, slow, decision='') {
     ? `<p class="q-price q-price--hidden"${mk('prc:' + k, 'text')}><b>؟</b><small>تومان</small><span class="pe-sr">قیمت مخفی</span></p>`
     : price(revealedPrice, ' q-price--reveal', mk('prc:' + k, 'text'));
   const hint = slow ? '<p class="q-cmp__hint">عکس در راهه؛ از روی اسم هم می‌تونی جواب بدی.</p>' : '';
-  return `<article class="q-cmp${cls}" aria-label="کالای دوم${st === 'hidden' ? '، قیمت مخفی' : `، ${money(revealedPrice)} تومان`}"${mk('card:' + k, 'frame')} data-tour="second">` +
-    `${img(card, true, st === 'hidden' ? 'q' : '')}<div class="p-cmp-info"><h2 class="q-cmp__t"${mk('ttl:' + k, 'text')}>${title(card.displayTitle)}</h2>${hint}${row}</div></article>${decision}`;
+  return `<article class="q-cmp${cls}${decision?' p-cmp--answer':''}" aria-label="کالای دوم${st === 'hidden' ? '، قیمت مخفی' : `، ${money(revealedPrice)} تومان`}"${mk('card:' + k, 'frame')} data-tour="second">` +
+    `${img(card, true, st === 'hidden' ? 'q' : '')}<div class="p-cmp-info"><h2 class="q-cmp__t"${mk('ttl:' + k, 'text')}>${title(card.displayTitle)}</h2>${hint}${row}</div>${decision}</article>`;
 }
 /**
  * Decision area: the prompt (or, after the server's verdict, the verdict in the same place) and the two answers at a
@@ -223,7 +221,7 @@ export function decide(st, side, line, refPrice, scope = 'ans') {
   else if (st === 'truth') { me.cls = ' is-truth'; me.a = L; me.i = ok; me.m = 'جواب درست'; ot.cls = ' is-dim'; ot.a = L; }
   const rp = st === 'on' && refPrice ? money(refPrice) : '';
   const btn = (o, w) => `<button class="q-ab${o.cls}"${o.a}${rp ? ` aria-label="${w} از ${rp} تومان"` : ''}><i class="q-ab__i">${o.i}</i><span>${w}${o.m ? `<small class="pe-sr">، ${o.m}</small>` : ''}</span></button>`;
-  return `<div class="q-decide"${mk('decide', 'fade')}><p class="p-question p-question--one" data-tour="question"><b>به نظرت این کالا از کالای بالا...</b></p><div class="q-ans" role="group" aria-label="قیمت کالای دوم نسبت به کالای اول" data-tour="answers">${btn(A, 'گرون‌تره')}${btn(B, 'ارزون‌تره')}</div></div>`;
+  return `<div class="q-decide"${mk('decide', 'fade')}><p class="p-question" data-tour="question"><span>به نظرت این کالا</span><b>گرون‌تره یا ارزون‌تر؟</b></p><div class="q-ans" role="group" aria-label="قیمت کالای دوم نسبت به کالای اول" data-tour="answers">${btn(A, 'گرون‌تره')}${btn(B, 'ارزون‌تره')}</div></div>`;
 }
 export const prompt = (text, muted) => `<p class="q-prompt${muted ? ' is-muted' : ''}">${text}</p>`;
 export function verdict(k, t, sub, pop) {
@@ -250,10 +248,7 @@ export function leaveSheet(m) {
  * continue, no second «دریافت» step: the reward was registered by the server with the answer that crossed the line.
  */
 export function cpOverlay(c,index,reward,next) {
-  return `<div class="q-cp q-cp--compact y-cp ${tierOf(index)}" role="dialog" aria-modal="true" aria-labelledby="cp-t"><section class="p-checkpoint-card y-cp-card"><button class="modal-close q-iconbtn" data-act="cp-go" aria-label="بستن نشان">${I.x}</button>` +
-    `<span class="y-cp-new">نشان جدید</span><div class="y-cp-stage" aria-hidden="true"><span class="y-cp-rays"></span><span class="y-cp-ring"></span><span class="y-cp-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></span>${badge(c,index,'q-cp__badge y-cp-badge')}</div>` +
-    `<h2 id="cp-t" class="y-cp-title"><span class="pe-sr">نشان جدید گرفتی: </span>${esc(c.title)}</h2><p class="y-cp-sub">${fa(c.requiredCorrect)} جواب درست در یک دست</p>` +
-    `<p class="p-checkpoint-prize y-cp-prize"><b>${rewardLabel(c)} جایزه</b><small>اگه این بالاترین نشانت تا پایان دست باشه، جایزه‌اش رو می‌گیری.</small></p>${PRIMARY('ادامهٔ بازی',' data-act="cp-go"',I.fwd)}</section></div>`;
+  return `<div class="q-cp q-cp--compact tier-${index}" role="dialog" aria-modal="true" aria-labelledby="cp-t"><section class="p-checkpoint-card"><button class="modal-close q-iconbtn" data-act="cp-go" aria-label="بستن نشان">${I.x}</button>${badge(c,index,'q-cp__badge')}<h2 id="cp-t">نشان «${esc(c.title)}» رو گرفتی!</h2><p class="p-checkpoint-prize"><b>${rewardLabel(c)}</b><small>اگه این بالاترین نشانت تا پایان دست باشه، جایزه‌اش رو می‌گیری.</small></p><p class="b-prize-help">جایزهٔ نهایی رو در صفحهٔ «جوایز» می‌بینی.</p>${PRIMARY('ادامهٔ بازی',' data-act="cp-go"',I.fwd)}</section></div>`;
 }
 
 // ---------------------------------------------------------------- G05/G06 end of a run (owner 2026-10-25)
@@ -279,21 +274,23 @@ export const dealsOf = list => (list?.items || []).filter(p => productPrices(p).
  */
 /** Compact, truthful preview: at most three seen products, with a responsive remainder count. */
 function resultDeals(items){
- const slots=Array.from({length:Math.max(3,items.length)},(_,i)=>{const p=items[i];return p?`<li${i===0?' class="y-pick"':''}><button data-act="open-product" data-link="${esc(p.link||'')}">${i===0?'<span class="y-pick-tag">🍉 منتخب یلدا</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`:'<li class="end-product-empty" aria-hidden="true"></li>';}).join('');
- return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2></header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
+ const slots=Array.from({length:Math.max(3,items.length)},(_,i)=>{const p=items[i];return p?`<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`:'<li class="end-product-empty" aria-hidden="true"></li>';}).join('');
+ return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2><button data-act="deals-end">مشاهدهٔ همه ${I.fwd}</button></header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
 }
 export function vEnd(m) {
-  const cp = m.cp, art = cp ? `<img class="y-end-badge" src="${BADGE_SRC(badgeId(cp,m.cpIndex))}" alt="">` : '<img class="y-hero-art" src="assets/yalda/yalda-hero.webp" alt="">';
-  const award = m.finalReward ? finalRewardLabel(m.finalReward) : m.rewardPending ? 'در حال دریافت نتیجه…' : '';
-  const badgeLine = cp ? `<p class="y-end-award"><span>نشان این دست: <b>${esc(cp.title)}</b></span>${award ? `<span>${award}${m.finalReward?.kind==='coin'&&m.finalReward.status!=='succeeded'?' · واریز در حال پیگیریه':''}</span>` : ''}</p>` : '';
-  const share = m.shareable ? (m.sharing ? `<button class="y-end-share" data-act="share-result" disabled aria-busy="true" aria-label="در حال آماده‌سازی تصویر">${SPIN}</button>` : `<button class="y-end-share" data-act="share-result" aria-label="اشتراک گذاری با دوستان">${I.share}</button>`) : '';
-  const left = Number.isFinite(m.playsLeft) ? `<p class="y-end-left">${m.playsLeft > 0 ? `${fa(m.playsLeft)} شانس داری` : 'شانس‌های امروزت تموم شده'}</p>` : '';
-  const again = m.restarting ? `<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>` : BTN('q-btn--primary', 'یه دست دیگه', ' data-act="play-again"' + (m.playsLeft === 0 ? L : ''), I.refresh);
-  return page(`q-end y-end${cp ? ' y-end--badge' : ''}${m.newRecord ? ' y-end--record' : ''}`,
-    `<section class="y-end-hero"><header class="y-end-top"><button class="y-end-back" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h1>این دست تموم شد</h1>${share}</header>` +
-    `<div class="y-end-art" aria-hidden="true">${art}</div>${m.newRecord ? '<p class="y-end-record">رکوردت رو زدی!</p>' : ''}<p class="y-end-score"><b>${fa(m.score)}</b> حدس درست</p><p class="y-end-best">بهترین رکوردت ${fa(m.best)}</p><span class="y-deco" aria-hidden="true"></span>${badgeLine}</section>` +
-    `<main class="q-end__main y-end-main">${m.note || ''}${m.code || ''}${resultDeals(m.deals || [])}</main>` +
-    `<footer class="q-end__foot y-end-foot">${left}${again}${BTN('q-btn--secondary', 'بازگشت به خانه', ' data-act="end-home"', I.home)}</footer>`, toastHTML(m.toast));
+  const headline = m.newRecord?'<p class="b-record-note">رکوردت رو زدی!</p>':m.score>0&&m.score===m.previousRecord?'<p class="b-record-note is-equal">به رکوردت رسیدی!</p>':'';
+  const earned='';
+  const art = m.cp ? `<img src="${BADGE_SRC(badgeId(m.cp,m.cpIndex))}" alt="نشان ${esc(m.cp.title)}">` : '<img src="assets/brand-smile-v2.png" alt="">';
+  const share = m.shareable;
+  const deals = resultDeals(m.deals || []);
+  const limit='';
+  return page(`q-end p-end${m.cp?' p-end--badge':''}${m.newRecord ? ' p-end--record' : ''}`, `<header class="q-hdr q-end__hd"><button class="q-iconbtn" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h2>نتیجهٔ این دست</h2>${soundControl(m.soundOn!==false)}</header>` +
+    `<main class="q-end__main"><section class="p-result" aria-label="نتیجه و رکورد">` +
+    `${headline}<div class="p-result-art" aria-hidden="true">${art}</div><div class="b-final-award"><small>جایزهٔ این دست</small><b>${m.finalReward?finalRewardLabel(m.finalReward):m.reward?.amount>0?fa(m.reward.amount)+' دیجی‌کوین (قبلی)':m.rewardPending?'در حال دریافت نتیجه…':'بدون جایزه'}</b>${m.finalReward?`<span>${m.finalReward.kind==='coin'?m.finalReward.status==='succeeded'?'به موجودی اضافه شد':'واریز در حال پیگیریه':'کدت رو در صفحهٔ جوایز ببین'}</span>`:''}</div><div class="p-result-number"><b>${fa(m.score)}</b><span>حدس درست</span></div>` +
+    `<div class="p-result-stats"><div class="p-result-best"><span>بهترین رکوردت</span><b>${fa(m.best)}</b></div><div class="p-result-streak"><span>استریک تو</span><b>${fa(m.streakDays||0)} <small>روز</small></b></div></div>${m.cp?`<p class="b-end-badge">بالاترین نشان این دست: ${esc(m.cp.title)}</p><button class="b-prizes-link" data-act="result-rewards">مشاهدهٔ جایزه در صفحهٔ جوایز ${I.fwd}</button>`:''}</section>` +
+    `${earned}${limit}${m.note || ''}${m.code || ''}${deals}</main>` +
+    `<footer class="q-end__foot">${m.restarting?`<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>`:BTN('q-btn--primary','یه دست دیگه',' data-act="play-again"',I.play)}` +
+    `${share ? (m.sharing?`<button class="q-btn q-btn--secondary" data-act="share-result" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی تصویر…</span></button>`:BTN('q-btn--secondary','اشتراک گذاری با دوستان',' data-act="share-result"',I.share)) : ''}</footer>`,toastHTML(m.toast));
 }
 /** G12.DEALS — the products the player has seen that are discounted now or pay DigiCoin back (data simulated in Play). */
 export function vDeals(m) {
@@ -329,5 +326,5 @@ export function vSystem(v, m) {
 export { L, ICO, SPIN };
 
 export function shareModal(s) {
-  return `<div class="q-scrim q-modal" data-key="share-modal"><section class="q-sheet q-share" role="dialog" aria-modal="true" aria-labelledby="share-title"><button class="q-iconbtn q-sheet__x" data-act="share-close" aria-label="بستن اشتراک‌گذاری">${I.x}</button><h2 id="share-title">این رکورد، رقیب می‌خواد!</h2><p class="y-share-lead">بفرست برای اون رقیبی که قیمت همه‌چی رو می‌دونه!</p><img class="q-share-preview" src="${s.url}" alt="امتیاز این دست در قیمت‌شناس، بازی دیجی‌کالا"><p class="p-share-caption">رکوردت رو بفرست، رقابت رو شروع کن!</p><div class="q-share-actions">${s.sending?`<button class="q-btn q-btn--primary" data-act="share-send" disabled aria-busy="true">${SPIN}<span>در حال ارسال…</span></button>`:PRIMARY('بفرست برای دوستان',' data-act="share-send"',I.share)}<a class="q-btn q-btn--secondary" href="${s.url}" download="gheimat-shenas-digikala.png">${ICO('download',20)}<span>ذخیره تصویر</span></a></div><button class="p-copy-invite" data-act="share-copy-link">${I.share}<span>کپی متن دعوت</span></button>${s.notice?`<p class="p-share-notice" role="status">${esc(s.notice)}</p>`:''}</section></div>`;
+  return `<div class="q-scrim q-modal" data-key="share-modal"><section class="q-sheet q-share" role="dialog" aria-modal="true" aria-labelledby="share-title"><button class="q-iconbtn q-sheet__x" data-act="share-close" aria-label="بستن اشتراک‌گذاری">${I.x}</button><h2 id="share-title">دوستات رو به چالش بکش!</h2><img class="q-share-preview" src="${s.url}" alt="امتیاز این دست در قیمت‌شناس، بازی دیجی‌کالا"><p class="p-share-caption">امتیاز این دستت رو با دوستات مقایسه کن!</p><div class="q-share-actions">${s.sending?`<button class="q-btn q-btn--primary" data-act="share-send" disabled aria-busy="true">${SPIN}<span>در حال ارسال…</span></button>`:PRIMARY('ارسال امتیاز و دعوت',' data-act="share-send"',I.share)}<a class="q-btn q-btn--secondary" href="${s.url}" download="gheimat-shenas-digikala.png">${ICO('download',20)}<span>ذخیره تصویر</span></a></div><button class="p-copy-invite" data-act="share-copy-link">${I.share}<span>کپی متن دعوت</span></button>${s.notice?`<p class="p-share-notice" role="status">${esc(s.notice)}</p>`:''}</section></div>`;
 }

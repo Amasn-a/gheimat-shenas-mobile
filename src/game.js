@@ -1,22 +1,22 @@
-import {createJourney} from './journey.mjs?v=20261213-yalda-1';
-import { createFeedback, buttonCueFor } from './feedback.mjs?v=20261213-yalda-1';
-import { patchHTML } from './dom-patch.mjs?v=20261213-yalda-1';
+import {createJourney} from './journey.mjs?v=20261104-boot-fix-31';
+import { createFeedback, buttonCueFor } from './feedback.mjs?v=20261104-boot-fix-31';
+import { patchHTML } from './dom-patch.mjs?v=20261104-boot-fix-31';
 // Player state controller: one authoritative store drives the DOM. Explicit view states with transition guards; run,
 // question and operation identities plus a generation counter make stale responses and timers harmless. The server
 // decides timing, results, money and rewards; this file only renders what the server said and sends guarded intents.
 // Entry: splash → home → first-start practice → explicit play; the loss screen is the one surface for a miss and the continue
 // of the same run; checkpoint rewards are registered with the answer that crosses them, the celebration only continues.
-import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=20261213-yalda-1';
-import { api, ApiError, newKey } from './api.js?v=20261213-yalda-1';
-import * as clock from './clock.js?v=20261213-yalda-1';
-import * as host from './host.js?v=20261213-yalda-1';
-import * as motion from './motion.js?v=20261213-yalda-1';
-import { DUR } from './durations.js?v=20261213-yalda-1';
-import * as V from './views.js?v=20261213-yalda-1';
-import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=20261213-yalda-1';
-import { createShareCard, GAME_URL } from './share.js?v=20261213-yalda-1';
-import { shareCaption, shareStats } from './share-payload.mjs?v=20261213-yalda-1';
-import { fa, untilInstant, title, esc } from './fmt.js?v=20261213-yalda-1';
+import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=20261104-boot-fix-31';
+import { api, ApiError, newKey } from './api.js?v=20261104-boot-fix-31';
+import * as clock from './clock.js?v=20261104-boot-fix-31';
+import * as host from './host.js?v=20261104-boot-fix-31';
+import * as motion from './motion.js?v=20261104-boot-fix-31';
+import { DUR } from './durations.js?v=20261104-boot-fix-31';
+import * as V from './views.js?v=20261104-boot-fix-31';
+import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=20261104-boot-fix-31';
+import { createShareCard, GAME_URL } from './share.js?v=20261104-boot-fix-31';
+import { shareCaption, shareStats } from './share-payload.mjs?v=20261104-boot-fix-31';
+import { fa, untilInstant, title, esc } from './fmt.js?v=20261104-boot-fix-31';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -96,7 +96,7 @@ function homeScreen() {
   return V.vHome(S.view, {
     boot: b, soundOn: soundIsOn(), balance: S.balance, toast: S.ui.toast, offline: S.ui.offline,
     untilReset: untilInstant(clock.ms(b.quota.resetsAt) - clock.serverNow()),
-    historyPage: S.home.page, productsOn: feat('products'), todayRewards: !!S.home.todayRewards, products: S.home.products, historyState: S.home.state,
+    historyPage: S.home.page, productsOn: feat('products'), products: S.home.products, historyState: S.home.state,
     productsRetry:!!S.ui.productsRetry,resumeBusy:!!S.ui.resumeBusy,tabPlayBusy:!!S.ui.tabPlayBusy,appTab: S.home.appTab || 'game', backToOrigin:!!S.home.tabReturnTo, streakInfo: !!S.home.streakInfo, campaignInfo: S.home.campaignInfo, campaignNow: clock.serverNow(),
     modal: S.ui.daily && b.dailyReward ? V.dailyModal(b.dailyReward, {...S.ui.daily,nextRewardAt:b.quota.resetsAt,now:clock.serverNow(),canPlay:S.view==='G01.READY'&&!S.ui.offline}) : '',
   });
@@ -192,7 +192,7 @@ function endScreen() {
     deals: S.end?.products?.items||[], dealsState: S.end ? S.end.state : 'loading',
     note, code, soundOn:soundIsOn(),sharing:!!S.ui.share?.busy, restarting:!!S.ui.restarting, shareable: feat('share'), balance: S.balance, toast: S.ui.toast,
     nextGoal: R?.nextGoal || cfg().checkpoints.filter(c => c.requiredCorrect > score).map(c => ({remaining:c.requiredCorrect-score,title:c.title}))[0],
-    finalReward:R?.finalReward,rewardPending:!R,playsLeft:S.boot?.quota?.playsLeft,reward: R?.checkpointReward, noOfferReason: R?.noOfferReason || S.ui.noOffer, streakDays:S.boot?.dailyReward?.streakDays||0, previousRecord: R?.previousRecord ?? before });
+    finalReward:R?.finalReward,rewardPending:!R,reward: R?.checkpointReward, noOfferReason: R?.noOfferReason || S.ui.noOffer, streakDays:S.boot?.dailyReward?.streakDays||0, previousRecord: R?.previousRecord ?? before });
 }
 /** G12.DEALS: the seen products from the result screen's run, or from the latest finished run when opened from home. */
 function dealsScreen() {
@@ -1156,7 +1156,7 @@ function tickLoop() {
         const tm = $('[data-timer]', root);
         if (tm) {
           tm.style.setProperty('--p', n.p);
-          if (tm.classList.contains('is-low') !== n.low) { tm.classList.toggle('is-low', n.low); tm.classList.toggle('is-run', !n.low); const l = tm.querySelector('.q-timer__l'); if (l) l.textContent = n.low ? 'زود باش، وقت داره تموم می‌شه!' : 'زمان باقی‌مانده'; }
+          if (tm.classList.contains('is-low') !== n.low) { tm.classList.toggle('is-low', n.low); tm.classList.toggle('is-run', !n.low); const l = tm.querySelector('.q-timer__l'); if (l) l.textContent = n.low ? 'زود باش، وقت داره تموم می‌شه!' : 'ثانیه برای انتخابت'; }
           const b = tm.querySelector('.q-timer__n'); if (b && b.textContent !== n.t) { b.textContent = n.t; tm.setAttribute('aria-label', `${n.t} ثانیه`); }
         }
         if(n.rem>0&&n.rem<=5000){const unit=n.rem<=3000?500:1000,bucket=Math.ceil(n.rem/unit),second=Math.ceil(n.rem/1000),pulse=q.lastPulse!==second;q.lastPulse=second;reactions.setUrgent(n.rem<=3000);reactions.react(n.rem<=3000?'urgent':'tick',{key:`${q.questionId}:${unit}:${bucket}`,haptics:feat('haptics')&&n.rem<=3000&&pulse});}
@@ -1275,7 +1275,7 @@ export function init(el) {
   document.addEventListener('keydown', e => {
     const dialog = root.querySelector('[role="dialog"]:not([data-answer-guide])');
     if (dialog && e.key === 'Escape') {   // safe dismissals only: exit sheet, daily reward, share preview (never a checkpoint or a payment)
-      const x = dialog.querySelector('[data-act="cp-go"]:not([disabled]),[data-act="learn-back"]:not([disabled]),[data-act="leave-no"]:not([disabled]),[data-act="daily-close"]:not([disabled]),[data-act="share-close"]:not([disabled]),[data-act="offer-skip"]:not([disabled]),[data-act="streak-info-close"],[data-act="campaign-close"],[data-act="rewards-today-close"]');
+      const x = dialog.querySelector('[data-act="cp-go"]:not([disabled]),[data-act="learn-back"]:not([disabled]),[data-act="leave-no"]:not([disabled]),[data-act="daily-close"]:not([disabled]),[data-act="share-close"]:not([disabled]),[data-act="offer-skip"]:not([disabled]),[data-act="streak-info-close"],[data-act="campaign-close"]');
       if (x) { e.preventDefault(); x.click(); }
       return;
     }
@@ -1299,7 +1299,7 @@ async function homeTab(tab,fromBack=false) {
   const current=S.home.appTab||'game';
   if(S.view==='G12.DEALS'&&tab==='products')return;
   if(S.view==='G12.DEALS')S.view=S.boot.quota.playsLeft>0?'G01.READY':'G01.QUOTA_EXHAUSTED';
-  S.home.appTab=tab;S.home.streakInfo=false;S.home.campaignInfo=false;S.home.todayRewards=false;
+  S.home.appTab=tab;S.home.streakInfo=false;S.home.campaignInfo=false;
   render();refocus(fromBack?'#mobile-title':`[data-act="nav-${tab}"][data-step="tab"]`);
 }
 function onClick(e) {
@@ -1318,8 +1318,6 @@ function onClick(e) {
     'tab-play': playFromHomeTab,
     'nav-badges': () => homeTab('badges'), 'nav-products': () => homeTab('products'),
     'nav-streak': () => openDailyReward(true),
-    'rewards-today': () => { S.home.todayRewards = true; render(); refocus('[data-act="rewards-today-close"]'); },
-    'rewards-today-close': () => { S.home.todayRewards = false; render(); refocus('[data-act="rewards-today"]'); },
     'streak-info-close': () => { S.home.streakInfo = false; render(); refocus('[data-act="nav-streak"]'); },
     'campaign-open': () => {
       const c=activeMarketingCampaign(undefined,{now:clock.serverNow(),products:S.home.products});
