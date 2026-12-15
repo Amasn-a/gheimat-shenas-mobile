@@ -272,3 +272,47 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
 #app .p-end--badge .end-product-grid .m-product-price>span{display:flex;align-items:center;justify-content:space-between;width:100%}
 #app .q-page.p-end--badge .end-product-grid button{padding-bottom:10px;grid-template-rows:90px 36px 26px}
 #app .p-end--badge .end-product-grid .end-product-art img{max-height:100%;object-fit:contain}
+
+/* Paint only. Keep the original hit targets, reading order and card sizes. */
+#app{
+ --weave:url('../assets/yalda/kilim.svg');
+ --glaze:linear-gradient(#b81033,#890520);
+ --paper:linear-gradient(135deg,#fffdf7,#fff3d7);
+ --stamp:#962039;
+}
+#app .m-app .m-quick>*{background:var(--paper);border-color:#e9d2ad;color:var(--plum)}
+#app .m-app .m-quick>[data-act=nav-streak]{background:#fff0c1;border-color:#e9c187}
+#app .m-quick :is(b,strong),#app .m-shell .m-bottom button[aria-current=page]{color:var(--wine)}
+#app .m-shell .m-bottom button[aria-current=page] .m-nav-icon{color:white!important;background:var(--glaze)!important;box-shadow:inset 0 -2px #610318}
+#app .m-shell .m-bottom button[aria-current=page] svg{color:white!important}
+#app :is(.m-head-actions,.l-header,.q-hdr--game) :is(.p-sound,.m-help,.q-iconbtn),#app .m-brand .m-app-back{color:var(--wine)}
+#app :is(.q-sheet,.p-checkpoint-card) .modal-close{color:var(--wine);background:#f6e9d5}
+#app .m-products .m-empty--illustrated>.m-empty-art{background: url('../assets/yalda/car.webp') center/contain no-repeat;box-shadow:none}
+#app .m-products .m-empty-art>* ,#app .m-products .m-empty-art:before{visibility:hidden}
+#app .m-app .m-empty--illustrated :is(h2,p),#app .m-main .m-list-heading{color:var(--plum)}
+#app .m-app .m-empty--illustrated>button,#app .l-guide .l-btn,#app .q-modal .q-btn--primary,#app .p-game .q-btn--lead{border-color:#a75b19;box-shadow:0 3px #793512;color:var(--plum)}
+#app .l-guide .l-rule button>b{background:var(--glaze);color:#fff6da}
+#app .l-guide .l-rule button{box-shadow:inset -3px 0 #dcb069}
+#app .l-guide .l-rule :is(.l-rule-title,svg),#app .l-overview .l-overview-lead{color:var(--plum)}
+#app .q-modal .p-streak,#app .q-cp .p-checkpoint-card,#app .q-modal .q-share{
+ background:var(--weave) center 5px repeat-x,#fffaf0
+}
+#app .q-modal .p-streak :is(h2,.streak-summary),#app .q-cp .p-checkpoint-card h2{color:var(--wine)}
+#app .q-modal .p-streak-days li.is-current>span,#app .q-modal .p-streak-days li.is-done>span{background:var(--glaze);color:white;border-color:#ffe2a0;outline-color:#b37a29;box-shadow:inset 0 0 0 2px #ffe9b5}
+#app .p-streak-days li small{color:#74432e}
+#app .q-modal .q-share :is(.p-copy-invite,.q-btn--secondary){color:var(--wine);border-color:#b77a57}
+#app .p-game .q-track__line,#app .p-game .p-time-track{background:#ecdbc2}
+#app .p-game .q-track:not(.is-fire) .q-track__line i,#app .p-game .q-timer:is(.is-run,.is-idle):not(.is-low) .p-time-track i{background:linear-gradient(90deg,#e69826,#b1102b 65%,#7f031c)}
+#app .p-game .q-timer:is(.is-run,.is-idle):not(.is-low) .q-timer__n{color:white;background:var(--glaze);box-shadow:inset 0 0 0 2px #f2bb52}
+#app .p-game .q-timer:not(.is-verdict,.is-low) .q-timer__l,#app .p-game .p-track-heading,#app .p-game .q-invite h2{color:var(--wine)}
+#app .p-game .q-game__main .q-ref{box-shadow:inset 0 0 0 1px #efdfc9}
+#app .p-game .q-game__main .q-invite{background:var(--weave) center 8px repeat-x,radial-gradient(ellipse at center,#fffdf7,#ffefd0)!important;box-shadow:inset 0 0 0 1px #f1d6aa}
+#app .p-game .q-game__main .q-cmp:not(.is-ok,.is-no,.is-time){background:var(--paper);box-shadow:inset 0 0 0 1px #eed4a8}
+#app .p-game .q-game__main .q-price:not(.q-price--hidden){background:#ffe9ad;color:#6f271c;box-shadow:inset 0 0 0 1px #f0c878}
+#app .p-game .q-game__main .q-price--hidden{color:var(--wine);border-color:#be7543;background:#fffdf8}
+#app .q-game.p-game .q-game__main .q-cmp .q-decide .p-question{background:var(--glaze)!important;color:#fffaf0!important;box-shadow:inset 0 0 0 1px #87021d}
+#app .q-game.p-game .q-game__main .p-question span{color:#ffe3a2}
+#app .q-game.p-game .q-game__main .p-question b{color:#fffdf5}
+#app .p-game .q-cmp .q-decide .q-ans .q-ab:nth-child(2):not([class*="is-"]){background:#fffdf7!important;border-color:#a75742!important;color:var(--wine)!important;box-shadow:0 3px #85332c}
+#app .p-game .q-cmp .q-decide .q-ans .q-ab:first-child:not([class*="is-"]){background:#ffda60!important;border-color:#be7419!important;color:var(--plum)!important;box-shadow:0 3px #834311}
+#app .p-game .l-step-track .is-done{background:var(--berry)}
