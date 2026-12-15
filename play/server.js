@@ -7,13 +7,13 @@
 // DEMO ONLY: one account per browser (localStorage), DigiCoin SIMULATED in this page (start balance 950). Nothing is
 // charged or credited anywhere. A static page cannot verify the real backend or the real DigiCoin integration.
 
-import {REWARD_POLICY,finalCheckpoint} from './reward-policy.mjs?v=yalda-v9-1';
-import { firstWeekCompletion, streakProgress, streakRewardForDay } from './streak-policy.mjs?v=yalda-v9-1';
-import { campaignById, isDigitalProduct } from '../src/marketing-campaign.js?v=yalda-v9-1';
-import { rememberReward, rewardHistoryView } from './reward-history.js?v=yalda-v9-1';
+import {REWARD_POLICY,finalCheckpoint} from './reward-policy.mjs?v=yalda-v9-2';
+import { firstWeekCompletion, streakProgress, streakRewardForDay } from './streak-policy.mjs?v=yalda-v9-2';
+import { campaignById, isDigitalProduct } from '../src/marketing-campaign.js?v=yalda-v9-2';
+import { rememberReward, rewardHistoryView } from './reward-history.js?v=yalda-v9-2';
 const PREFIX = '/v1/gamification/price-expert';
 export const API_ORIGIN = 'https://play.invalid';   // never resolves: a call that escapes the interceptor fails, it reaches no server
-import {PLAYER_STORE,INITIAL_BALANCE,DAILY_ATTEMPTS} from '../src/player-profile.mjs?v=yalda-v9-1';
+import {PLAYER_STORE,INITIAL_BALANCE,DAILY_ATTEMPTS} from '../src/player-profile.mjs?v=yalda-v9-2';
 const STORE = PLAYER_STORE;
 
 // LaunchConfig.value() of gheimat-shenas (R-20, R-33, R-41, R-47, brief 2026-10-20, redesign 2026-10-21)

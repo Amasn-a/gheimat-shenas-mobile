@@ -9,9 +9,13 @@ html body .ps-splash__stage{padding-inline:0!important;overflow:hidden}
 .ps-splash .ps-splash__track{background:#ffffff30!important;border:0!important}
 .ps-splash .ps-splash__fill,.ps-splash .p-loading-dots i{background:#ffcb46!important}
 html body .ps-splash .ps-splash__art{position:relative;width:100%!important;max-width:none!important;height:min(38dvh,405px)!important;min-height:0;flex:1 1 38vh;overflow:hidden;animation:none;background:var(--market) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
-html body .ps-splash__art .p-energy__smile{position:absolute;inset:auto 0 8%;width:100%;height:auto;max-height:86%;object-fit:contain;object-position:center bottom;animation:drive 2.18s linear both;filter:none}
-@keyframes drive{0%{transform:translateX(100%)}28%{transform:translateX(9%)}50%{transform:translateX(0)}72%{transform:translateX(-9%)}100%{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){html body .ps-splash__art .p-energy__smile{animation:none}}
+html body .ps-splash__art .y-car{position:absolute;inset:auto 0 7%;width:100%;aspect-ratio:600/225}
+html body .ps-splash__art .y-car .p-energy__smile{position:static;width:100%;height:100%;object-fit:contain;animation:none;filter:none;transform:none}
+.y-car i{position:absolute;left:15%;top:62.67%;width:10.67%;aspect-ratio:1;border-radius:50%;background:url(../assets/yalda/car.webp) 16.79% 87.58%/937.5% auto;transform:rotate(var(--wheel-angle,0rad))}
+.y-car i+i{left:70.5%;background-position:78.92% 87.58%}
+.y-car.p-energy--fallback i{display:none}
+.ps-splash .ps-splash__scene h1::before,.ps-splash .ps-splash__scene h1::after{content:"✦";position:absolute;font-size:15px;color:#ffda72;top:17%;left:-11%}
+.ps-splash .ps-splash__scene h1::after{top:78%;left:106%}
 #app .m-app .m-play{background:linear-gradient(#af082b,#83031c 30%,#650619 70%,#8d041f)!important;color:white;isolation:isolate}
 #app .m-app .m-play :is(h1,h1 span,.m-play-line,.q-chances,.q-chances *):not(button){color:#fffaf0!important;text-shadow:none}
 #app .m-app .m-play::before,#app .m-app .m-play::after,#app .m-stage .m-orbit,#app .m-app .m-stage::after{display:none!important}
@@ -62,4 +66,154 @@ html body .ps-splash .ps-splash__scene{grid-template-columns:minmax(0,1fr);paddi
 #app .m-app .m-play-foot button.q-btn--primary,#app .q-end .q-btn--primary{box-shadow:0 3px 0 #713515!important;border-color:#a86421!important}
 @media(max-height:620px){
  html body .ps-splash .ps-splash__scene .ps-splash__art{height:100%!important;max-height:100%;aspect-ratio:auto}
+}
+
+/* 320 × 720 reference, retaining the real quota, product tab and reward data. */
+#app .m-app .m-shell .m-header{height:64px;min-height:60px}
+#app .m-app .m-shell .m-quick{margin-inline:0;padding-inline:0;gap:8px}
+#app .m-app .m-shell .m-quick>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(60px,10.2dvh,78px);padding:4px;background:#fffef9;border:1px solid #eee1ce;border-radius:15px;color:var(--plum)}
+#app .m-app .m-shell .m-quick>:nth-child(2){background:#ffefc8}
+#app .m-app .m-shell .m-quick>*>span:last-child{align-items:center;text-align:center}
+#app .m-app .m-quick-icon{height:21px;color:#b16508}
+#app .m-app .m-quick-icon svg{width:18px;height:18px}
+#app .m-app .m-shell .m-quick small{font-size:10px;color:#644639}
+#app .m-app .m-shell .m-quick b{font-size:12px}
+#app .m-app .m-shell .m-main[data-mobile-tab=game]{padding-inline:0}
+#app .m-app .m-stage .m-float{background:#fffdf4}
+#app .m-app .m-stage .m-float-down{background:#ffefc7}
+#app .m-app .m-play-foot .q-btn__i--play{transform:scaleX(-1)}
+#app .m-app .m-play .m-stage img.m-mascot{bottom:12%}
+#app .m-app .m-shell .m-bottom{background:var(--parchment)!important;border-color:#e8dbcb}
+#app .m-bottom [aria-current=page] .m-nav-icon{background:#f3e6d4;color:var(--wine);box-shadow:none}
+#app .m-section-heading:before,#app .m-section-heading:after{display:none}
+#app .m-app .m-section-heading--badges .m-section-art{background:url(../assets/yalda/badge_20.webp) center/contain no-repeat}
+#app .m-section-heading--badges svg{visibility:hidden}
+#app .m-app .m-main .m-badges{padding:clamp(6px,1.5vh,14px);gap:10px}
+#app .m-app .m-badges .m-personal{height:clamp(65px,11dvh,88px);min-height:0;background:#ffe2d4!important;position:relative}
+#app .m-app .m-badges .m-personal:before{content:"";position:absolute;display:block;inset:6% auto 6% 7%;width:29%;height:auto;border-radius:0;transform:none}
+#app .m-app .m-badges .m-badge-grid{gap:10px}
+#app .m-app .m-badges .m-badge-grid>li{padding:7px 3px;min-height:0;gap:2px;justify-content:center}
+#app .m-app .m-badges .m-badge-grid>li>img{height:clamp(76px,14dvh,125px);min-height:0;max-height:none}
+#app .m-app .m-badges .m-badge-grid>li:last-child{background:linear-gradient(#fffef6,#ffe5a1 98%)!important}
+#app .m-app .m-badges .m-badge-lock{top:6px;right:5px;color:var(--wine)}
+#app .m-app .m-badges .b-badge-reward,#app .l-guide .b-badge-reward{font-size:10px;line-height:1.4;min-height:14px;color:#784f39}
+#app .m-app .m-badges .m-badge-times{min-height:18px;font-size:10px}
+#app .m-prizes .m-daily-link span:first-child{font-size:20px;color:#be7600}
+#app .m-app .m-prizes .m-daily-link{justify-content:flex-start;gap:8px}
+#app .m-app .m-prizes .m-daily-link svg{margin-inline-start:auto}
+#app .m-app .m-prizes .m-reward-list li{border:1px solid #ebdecb;border-left:3px solid var(--berry);min-height:62px}
+#app .m-prizes .m-reward-value{background:#e3f4e9;border-radius:10px;padding:4px 8px}
+#app .m-prizes .m-empty-art{opacity:1;filter:none}
+#app .q-modal.y-today-layer{display:grid;place-items:center;padding:10px;backdrop-filter:none;background:#3a262969}
+#app .y-today{width:min(100%,430px);background:#fffcf5;border-radius:24px;color:var(--plum);max-height:96dvh;overflow:auto;text-align:center;padding:0 14px 14px}
+#app .y-today header{background:linear-gradient(#b00b2c,#72031c);margin:0 -14px 10px;color:white;position:relative;padding:42px 0 12px}
+#app .y-today h2{font-size:20px;margin:0;line-height:1.6}
+#app .y-today header button{position:absolute;top:9px;right:12px;background:#fff2;color:white;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+#app .y-today ol{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+#app .y-today li{display:grid;grid-template-columns:24% 1fr 30%;align-items:center;padding:4px 6px;border:1px solid #ebdecc;border-radius:14px;background:white}
+#app .y-today img{width:100%;height:clamp(44px,8dvh,68px);object-fit:contain}
+#app .y-today li div{display:grid;gap:4px;text-align:right;font-size:13px}
+#app .y-today small{font-size:10px}
+#app .y-today strong{color:var(--wine);background:#fff0cc;border-radius:9px;padding:5px 0;font-size:12px}
+#app .y-today li:last-child strong{background:#70051b;color:#ffda72}
+#app .y-today p{background:#fff2bf;border-radius:12px;font-size:12px;padding:10px;line-height:1.8;margin:10px 0}
+#app .y-today>.q-btn{width:100%;background:#ffd45b}
+#app .l-guide .l-outcome-badges{gap:10px}
+#app .l-guide .l-outcome-badges li{height:auto;min-height:0;padding:6px;gap:2px}
+#app .l-guide .l-outcome-badges li img{height:clamp(70px,12.7dvh,110px);min-height:0;max-height:none}
+#app .l-guide .l-outcome-badges li:last-child{background:linear-gradient(white,#ffe6a9)!important}
+#app .l-guide .l-overview-lead{font-size:12px;margin-block:0}
+#app .l-guide .l-rule,#app .l-guide .l-rule button{background:#f6efe2!important}
+#app .l-guide .l-rule b{background:#fffdf6;color:#6f432a}
+#app .p-game .q-hdr__end .q-score{background:#ffedbd;color:#683416;border-color:#efdeba}
+#app .p-game .q-price{background:#ffefc9;color:var(--plum)}
+#app .p-game .q-invite .p-ready-mascot{width:min(52%,166px);max-height:64%;object-fit:contain}
+#app .p-game .l-coach{background:#fffcf4;color:var(--plum)}
+#app .l-coach .l-coach-prev{background:#f0ebe2;color:var(--plum)}
+#app .l-coach :is(h2,p){color:var(--plum)}
+#app .l-tour .l-spotlight-ring{box-shadow:0 0 0 150vmax #301820b0}
+#app .q-modal:has(.q-share,.p-streak){backdrop-filter:none;background:#28202060}
+#app .q-modal .p-streak{border-radius:24px 24px 0 0;background:#fffaf0}
+#app .q-modal .p-streak-days li:not(.is-done)>span{background:#f4e6d7;color:#83584c}
+#app .q-modal .q-share{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 12px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0}
+#app .q-modal .q-share h2{font-size:19px;line-height:1.6;padding:0;margin:0;color:var(--plum)}
+#app .q-modal .q-share .p-share-caption{order:1;margin:0;font-size:12px;color:#7d5241}
+#app .q-modal .q-share .q-share-preview{order:2;height:42dvh;width:auto;max-height:360px;object-fit:contain;border-radius:10px;border:1px solid #eadcc8}
+#app .q-modal .q-share .q-share-actions{order:3;display:grid;grid-template-columns:1.2fr 1fr;width:100%;gap:8px}
+#app .q-modal .q-share .q-btn{font-size:12px;padding-inline:4px}
+#app .q-modal .q-share .p-copy-invite,#app .q-modal .q-share .p-share-notice{order:4}
+
+/* Let the header and statistics own their rows, even when the viewport shrinks. */
+#app .m-app .m-shell:has(.m-quick){
+ grid-template-rows:64px auto minmax(0,1fr) calc(68px + env(safe-area-inset-bottom));
+ gap:clamp(8px,1.95dvh,16px);
+}
+#app .m-app .m-shell .m-quick{height:auto;max-height:none}
+#app .m-app .m-shell .m-main[data-mobile-tab=game]{margin-block:0}
+#app .m-app .m-shell .m-bottom{height:100%;min-height:0}
+#app .m-app .m-play-copy h1{font-size:clamp(27px,4.3dvh,36px);line-height:1.2}
+#app .p-game .q-game__main .q-price:not(.q-price--hidden){background:#fff0cb!important}
+#app .p-game .q-game__main .q-cmp .q-decide .q-ab.is-dim{opacity:.5}
+#app .p-game .q-game__main .q-cmp .q-ab.is-ok{background:#216c47!important;color:white!important}
+#app .l-practice .l-coach-actions:not(.is-empty){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .l-practice .l-coach-actions>button{min-width:0;width:100%;font-size:13px;padding-inline:3px}
+#app .l-practice .l-coach-body h2{font-size:20px}
+#app .l-practice .l-coach-body p{font-size:14px}
+#app .l-practice .l-coach-body{justify-content:center;gap:8px}
+#app .l-practice .l-tour:not(.l-tour--answer) .l-spotlight-ring{box-shadow:0 0 0 200vmax #402322b8!important}
+#app .p-game .p-ready-action .q-btn__i--play{transform:scaleX(-1)}
+/* Result header, reward and dynamic record */
+#app .q-page.p-end{background:#faf6ed;padding-inline:0;gap:0;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#app .q-page.p-end .q-end__hd{margin:0;min-height:56px;height:56px;width:100%;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#b70930,#ae092b)!important}
+#app .q-page.p-end .q-end__hd h2{color:white;font-size:18px;margin:0;font-weight:900}
+#app .p-end .q-end__hd button{color:white!important;border:0;background:none;box-shadow:none}
+#app .p-end .q-end__hd [data-act=share-result]{background:#ffffff21;border:1px solid #ffffff40;border-radius:12px}
+#app .q-page.p-end .q-end__main{padding:0 0 8px;gap:14px;background:#faf6ed}
+#app .q-page.p-end .p-result{width:100%;border-radius:0 0 14px 14px;padding:0 0 16px;gap:6px;background:linear-gradient(#ae092b,#900524)!important}
+#app .q-page.p-end .p-result .p-result-art{height:clamp(105px,19dvh,175px);width:100%;order:-2}
+#app .q-page.p-end .p-result .p-result-art .yalda-finish{object-fit:contain;mask-image:none;max-width:410px}
+#app .q-page.p-end .p-result .p-result-number{display:flex;flex-direction:row;justify-content:center;align-items:baseline;gap:6px}
+#app .q-page.p-end .p-result .p-result-number :is(b,span){font-size:22px;line-height:1.4;font-weight:950}
+#app .q-page.p-end .p-result .p-result-stats{display:flex;justify-content:center;width:auto;gap:12px;margin:0;padding:0;border:0}
+#app .q-page.p-end .p-result .p-result-stats :is(.p-result-best,.p-result-streak){display:flex;align-items:center;justify-content:center;width:auto;min-height:24px;gap:4px;border:0;color:white;background:none;padding:0}
+#app .q-page.p-end .p-result .p-result-stats :is(span,b,small){color:#ffe5ce;font-size:12px;line-height:1.4}
+#app .q-page.p-end .p-result .p-result-streak{border-bottom:1px dashed #ffe5ce}
+#app .q-page.p-end .p-result .b-final-award{padding:6px 14px;width:93%;order:2}
+#app .q-page.p-end .p-result .b-record-note{padding:2px 12px;border-radius:12px}
+#app .q-page.p-end .p-result-deals{margin:0 12px}
+#app .q-page.p-end .p-result-deals header{margin-bottom:8px}
+#app .q-page.p-end .p-result-deals header button{color:var(--wine)}
+#app .q-page.p-end .q-end__foot{gap:6px;padding:6px 12px;width:100%;background:#faf6ed;display:flex;flex-direction:column;align-items:stretch}
+#app .q-page.p-end .q-end__foot small{font-size:11px;text-align:center}
+#app .q-page.p-end .q-end__foot .q-btn{min-height:46px;height:clamp(46px,6.5dvh,54px);font-size:15px}
+@media(max-height:660px){
+ #app .m-app .m-shell:has(.m-quick){gap:6px;grid-template-rows:52px auto minmax(0,1fr) calc(58px + env(safe-area-inset-bottom))}
+ #app .m-app .m-shell .m-header{height:52px;min-height:52px}
+ #app .m-app .m-shell .m-quick>*{min-height:52px;gap:0;padding:1px}
+ #app .m-app .m-play-copy h1{font-size:24px}
+ #app .m-app .m-play .m-stage img.m-mascot{height:58%;bottom:18%}
+ #app .y-today header{padding:24px 0 6px}
+ #app .q-modal .q-share .q-share-preview{height:34dvh}
+ #app .q-modal .q-share{gap:6px;padding-block:14px}
+}
+#app .m-app .m-shell .m-bottom{padding-block:5px calc(5px + env(safe-area-inset-bottom));align-items:center}
+#app .m-app .m-shell .m-bottom>button{height:100%;min-height:44px;justify-content:center}
+#app .m-app .m-prizes .m-reward-list{display:flex;flex-direction:column;gap:8px;overflow:visible;max-height:none}
+#app .m-app .m-prizes .m-reward-list li{margin:0;padding-inline:12px;border-radius:14px}
+#app .m-app .m-prizes .m-reward-list li button{background:#ffeab2;color:var(--plum);border-color:#d4b66f}
+#app .q-page.p-end .end-product-grid button{grid-template-rows:clamp(70px,11dvh,110px) 36px minmax(28px,auto);gap:6px;min-height:0;padding:8px}
+#app .q-page.p-end .end-product-art{height:100%}
+#app .q-page.p-end .p-result-deals{background:none;box-shadow:none;padding:0}
+#app .q-page.p-end .q-end__foot .q-btn--secondary{color:var(--plum)!important;border:1px solid #654b3d!important;box-shadow:0 2px #654b3d}
+#app .q-page.p-end .p-result .b-record-note{margin:0;font-size:11px}
+#app .q-page.p-end .p-result .p-result-art{height:clamp(108px,min(43.7vw,19.4dvh),175px)}
+#app .q-page.p-end .p-result .b-prizes-link{color:#ffdf8a!important;background:transparent}
+#app .q-modal .q-share .q-share-actions button,#app .q-modal .q-share .q-share-actions a{min-height:48px;height:48px}
+#app .q-modal .q-share .q-share-actions button{white-space:nowrap}
+@media(max-height:620px){
+ #app .m-app .m-shell .m-bottom{padding-block:2px calc(2px + env(safe-area-inset-bottom))}
+ #app .q-page.p-end .p-result{padding-bottom:5px;gap:2px}
+ #app .q-page.p-end .q-end__hd{min-height:44px;height:44px}
+ #app .q-page.p-end .q-end__foot{gap:4px;padding:4px 10px}
+ #app .q-page.p-end .end-product-grid button{grid-template-rows:55px 32px auto;padding:6px}
 }

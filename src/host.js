@@ -1,5 +1,5 @@
-import { HAPTIC_PATTERNS } from './feedback.mjs?v=yalda-v9-1';
-import { buildSharePayload, GAME_URL, singleShareLink } from './share-payload.mjs?v=yalda-v9-1';
+import { HAPTIC_PATTERNS } from './feedback.mjs?v=yalda-v9-2';
+import { buildSharePayload, GAME_URL, singleShareLink } from './share-payload.mjs?v=yalda-v9-2';
 // Host adapter: every Super App interaction goes through here. The bridge contract (login token handover, back/close,
 // device id, haptics, share, deep link, WebView floor) is with the app team (D09) and is NOT in the supplied
 // sources, so no bridge object name or URL scheme is invented. The integration supplies an implementation through

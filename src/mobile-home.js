@@ -1,8 +1,8 @@
-import {rewardLabel} from './reward-copy.mjs?v=yalda-v9-1';
-import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=yalda-v9-1';
-import {soundControl} from './feedback.mjs?v=yalda-v9-1';
-import {I} from './icons.js?v=yalda-v9-1';
-import {fa,esc} from './fmt.js?v=yalda-v9-1';
+import {rewardLabel} from './reward-copy.mjs?v=yalda-v9-2';
+import {productPriceMarkup,productDiscountMarkup} from './product-pricing.mjs?v=yalda-v9-2';
+import {soundControl} from './feedback.mjs?v=yalda-v9-2';
+import {I} from './icons.js?v=yalda-v9-2';
+import {fa,esc} from './fmt.js?v=yalda-v9-2';
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const trophy=svg('<path d="M7 3h10v6c0 5-2 7-5 7s-5-2-5-7V3ZM7 5H3v4c0 3 2 5 5 5m9-9h4v4c0 3-2 5-5 5M12 17v4m-4 0h8"/>');
 const chart=svg('<path d="M4 20V4m0 16h16M8 16v-4m5 4V8m5 8V5"/>');
@@ -32,7 +32,7 @@ export function renderMobileHome(v,m,h){
  if(tab==='game')content=`<section class="m-play" aria-labelledby="mobile-title"><div class="m-play-copy"><h1 id="mobile-title" tabindex="-1">گرون‌تره<br>یا <span>ارزون‌تر؟</span></h1></div><div class="m-stage" aria-hidden="true"><div class="m-orbit"></div><span class="m-float m-float-up">${I.up} گرون‌تره</span><img class="m-mascot" src="assets/yalda/car.webp" alt=""><span class="m-float m-float-down">${I.down} ارزون‌تره</span></div><div class="m-play-foot"><p class="m-play-line">حدس بزن، رکورد بزن، دیجی‌کوین بگیر!</p>${h.homeSheet(v,m)}</div></section>`;
  if(tab==='rewards'){
   const rows=history.items.map(r=>r.code?`<li class="b-code-reward"><span class="m-reward-coin">${I.gift}</span><div><b>${esc(r.title)}</b><small>کدت رو از همین‌جا کپی کن</small><code dir="ltr">${esc(r.code)}</code><button data-act="reward-copy" data-reward-id="${esc(r.id)}">کپی کد</button></div></li>`:`<li><span class="m-reward-coin">${h.COIN}</span><div><b>${esc(r.title)}</b><time>${new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',day:'numeric',month:'long'}).format(new Date(r.receivedAt))}</time></div><span class="m-reward-value"><b>+${fa(r.amount)}</b></span></li>`).join('');
-  content=`<section class="m-panel m-prizes"><button class="m-daily-link" data-act="nav-streak">${flame}<span>${fa(daily?.streakDays||0)} روز حضور در بازی</span>${I.fwd}</button><p class="m-reward-policy">پایان هر دست فقط جایزهٔ بالاترین نشانت رو می‌گیری. جایزهٔ حضور روزانه جدا حساب می‌شه.</p><div class="m-list-heading"><h2>تاریخچهٔ دریافت‌ها</h2><span>${fa(history.items.length)} جایزه</span></div>${rows?`<ol class="m-reward-list">${rows}</ol>`:empty('اولین جایزه‌ات در راهه','با جواب‌های درست، نشان و جایزه بگیر.',I.gift,play)}</section>`;
+  content=`<section class="m-panel m-prizes"><button class="m-daily-link" data-act="today"><span aria-hidden="true">★</span><span>جوایز امروز</span>${I.fwd}</button><div class="m-list-heading"><h2>تاریخچهٔ دریافت‌ها</h2><span>${fa(history.items.length)} جایزه</span></div>${rows?`<ol class="m-reward-list">${rows}</ol>`:empty('اولین جایزه‌ات در راهه','با جواب‌های درست، نشان و جایزه بگیر.',I.gift,play)}</section>`;
  }
  if(tab==='badges')content=`<section class="m-panel m-badges"><div class="m-personal" role="status"><span class="m-record-fire">${flame}</span><div><small>بهترین رکوردت</small><b>${fa(b.record)} <small>جواب درست</small></b></div></div><ol class="m-badge-grid">${cps.map((c,i)=>{const earned=b.record>=c.requiredCorrect,count=countOf(b,c);return `<li class="${earned?'is-earned':'is-locked'}">${earned?'':`<span class="m-badge-lock" aria-label="هنوز نگرفتی">${I.lock}</span>`}<img src="${h.BADGE_SRC(h.badgeId(c,i))}" alt="نشان ${esc(c.title)}"><small class="m-badge-threshold">${fa(c.requiredCorrect)} جواب درست</small><small class="b-badge-reward">${rewardLabel(c)}</small>${earned?`<span class="m-badge-times" dir="rtl">${fa(count)} بار</span>`:''}</li>`;}).join('')}</ol><button class="b-prizes-link" data-act="nav-rewards">کدها و جایزه‌های دریافتی رو در «جوایز» ببین ${I.fwd}</button></section>`;
  if(tab==='products'){
@@ -40,5 +40,11 @@ export function renderMobileHome(v,m,h){
   const tiles=items.map((p,i)=>`<li class="${i===1?'b-featured':''}"><button data-act="open-product" data-link="${esc(p.link)}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'m-product-discount')}<span class="m-product-art"><img src="${esc(p.imageUrl)}" alt="" loading="lazy"></span><b class="m-product-title">${esc(p.displayTitle)}</b>${productPriceMarkup(p)}<span class="m-product-go">دیدن کالا ${I.fwd}</span></button></li>`).join('');
   content=`<section class="m-panel m-products">${state==='loading'?'<div class="m-empty" role="status"><span class="q-spin"></span><p>کالاها در راهن…</p></div>':state==='error'?`<div class="m-empty"><p>کالاها بارگذاری نشدن.</p><button data-act="deals-retry"${m.productsRetry?' disabled aria-busy="true"':''}>${m.productsRetry?'<span class="q-spin"></span>':'دوباره امتحان کن'}</button></div>`:tiles?`<ol class="m-product-grid">${tiles}</ol>`:empty('کالاهای بازی اینجا جمع می‌شن','یه دست بازی کن؛ بعد کالاهایی که دیدی رو اینجا پیدا کن.',bag,play)}</section>`;
  }
- return h.page('h-home m-app',`<div class="m-shell">${header}${tab==='game'?quick:''}<main class="m-main${exhausted?' m-main--quota':''}" data-mobile-tab="${tab}"${tab!=='game'?' aria-labelledby="tab-title"':''}>${sectionTitle}${quotaBanner}${content}</main>${nav}</div>`,(m.modal||'')+h.toastHTML(m.toast));
+ const today=m.today?`<div class="q-scrim q-modal y-today-layer"><section class="y-today" role="dialog" aria-modal="true" aria-labelledby="today-title">
+  <header><button aria-label="بستن" data-act="today-close">${I.x}</button><h2 id="today-title">جوایز امروز</h2></header>
+  <ol>${cps.map((c,i)=>`<li><img src="${h.BADGE_SRC(h.badgeId(c,i))}" alt=""><div><b>${fa(c.requiredCorrect)} جواب درست</b><small>${rewardLabel(c)}</small></div><strong>${esc(c.title)}</strong></li>`).join('')}</ol>
+  <p>پایان هر دست، فقط جایزهٔ بالاترین نشانی رو که گرفتی می‌گیری.</p>
+  <button class="q-btn q-btn--primary" data-act="today-close">فهمیدم</button>
+ </section></div>`:'';
+ return h.page('h-home m-app',`<div class="m-shell">${header}${tab==='game'?quick:''}<main class="m-main${exhausted?' m-main--quota':''}" data-mobile-tab="${tab}"${tab!=='game'?' aria-labelledby="tab-title"':''}>${sectionTitle}${quotaBanner}${content}</main>${nav}</div>`,(today||m.modal||'')+h.toastHTML(m.toast));
 }

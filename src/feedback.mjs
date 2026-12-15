@@ -1,4 +1,4 @@
-import {createSoundPalette} from './sound-design.mjs?v=yalda-v9-1';
+import {createSoundPalette} from './sound-design.mjs?v=yalda-v9-2';
 
 // Game effects only: there is no background score, music bus, or audio scheduler.
 export const AUDIO_LEVELS={effects:.21};

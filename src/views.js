@@ -1,17 +1,17 @@
-import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=yalda-v9-1';
-import { GAME_URL } from './share-payload.mjs?v=yalda-v9-1';
-import { renderStreakSheet } from './streak-view.js?v=yalda-v9-1';
-import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=yalda-v9-1';
-import { soundControl } from './feedback.mjs?v=yalda-v9-1';
-import { entryArt, loadingDots } from './entry-art.js?v=yalda-v9-1';
-import { renderLearning } from './learning.js?v=yalda-v9-1';
-import { renderMobileHome } from './mobile-home.js?v=yalda-v9-1';
+import {rewardLabel,finalRewardLabel} from './reward-copy.mjs?v=yalda-v9-2';
+import { GAME_URL } from './share-payload.mjs?v=yalda-v9-2';
+import { renderStreakSheet } from './streak-view.js?v=yalda-v9-2';
+import { productPriceMarkup, productPrices, productDiscountMarkup } from './product-pricing.mjs?v=yalda-v9-2';
+import { soundControl } from './feedback.mjs?v=yalda-v9-2';
+import { entryArt, loadingDots } from './entry-art.js?v=yalda-v9-2';
+import { renderLearning } from './learning.js?v=yalda-v9-2';
+import { renderMobileHome } from './mobile-home.js?v=yalda-v9-2';
 // Screen markup of the redesign of 2026-10-21 (white base, Digikala red actions, badge family). Views are pure functions
 // of the view model: they never read the network or the clock. All text from data goes through esc()/title().
 // Direction rules (§2): back/close sit at the physical right (first in RTL DOM order) and point right. Inside a button the
 // icon is written before the label, so it sits at the label's right; the play triangle is mirrored to point at the label (owner 2026-10-25).
-import { I } from './icons.js?v=yalda-v9-1';
-import { fa, money, esc, title } from './fmt.js?v=yalda-v9-1';
+import { I } from './icons.js?v=yalda-v9-2';
+import { fa, money, esc, title } from './fmt.js?v=yalda-v9-2';
 
 const L = ' disabled aria-disabled="true"';
 const ICO = (k, s = 20) => I[k].replace('width="24" height="24"', `width="${s}" height="${s}"`);
@@ -19,8 +19,8 @@ const SPIN = '<span class="q-spin" aria-hidden="true"></span>';
 /** Official DigiCoin asset downloaded from Digikala's own static asset endpoint. */
 export const COIN = '<img class="q-coin" src="assets/digicoin-game.svg" width="24" height="23" alt="" aria-hidden="true">';
 export const TAG = '<img class="q-logomark" src="assets/game-logo.webp" width="40" height="56" alt="" aria-hidden="true">';
-// ?v=yalda-v9-1: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
-export const BADGE_SRC = id => `assets/yalda/${encodeURIComponent(id)}.webp?v=yalda-v9-1`;
+// ?v=yalda-v9-2: the badges-v3 artwork (title inside the art) reuses the old file names, so a cached old badge is never shown
+export const BADGE_SRC = id => `assets/yalda/${encodeURIComponent(id)}.webp?v=yalda-v9-2`;
 export const BADGES = ['badge_5', 'badge_10', 'badge_15', 'badge_20'];
 /** A checkpoint's badge image; an unknown id (a checkpoint added later in A02) gets the badge of its position. */
 export const badgeId = (c, i) => BADGES.includes(c.badgeAssetId) ? c.badgeAssetId : BADGES[Math.min(BADGES.length - 1, Math.max(0, i))];
@@ -274,7 +274,7 @@ export const dealsOf = list => (list?.items || []).filter(p => productPrices(p).
  */
 /** Compact, truthful preview: at most three seen products, with a responsive remainder count. */
 function resultDeals(items){
- const slots=Array.from({length:Math.max(3,items.length)},(_,i)=>{const p=items[i];return p?`<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`:'<li class="end-product-empty" aria-hidden="true"></li>';}).join('');
+ const slots=items.map((p,i)=>{return `<li><button data-act="open-product" data-link="${esc(p.link||'')}">${i===1?'<span class="b-featured-label">کالای ویژه</span>':''}${productDiscountMarkup(p,'end-product-discount')}<span class="end-product-art">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:''}</span><b>${esc(p.displayTitle)}</b>${productPriceMarkup(p)}</button></li>`;}).join('');
  return `<section class="p-result-deals"><header><h2>کالاهایی که دیدی</h2><button data-act="deals-end">مشاهدهٔ همه ${I.fwd}</button></header><ol class="end-product-grid" tabindex="0" aria-label="کالاهای این دست؛ برای دیدن بقیه افقی ورق بزن">${slots}</ol></section>`;
 }
 export function vEnd(m) {
@@ -284,13 +284,13 @@ export function vEnd(m) {
   const share = m.shareable;
   const deals = resultDeals(m.deals || []);
   const limit='';
-  return page(`q-end p-end${m.cp?' p-end--badge':''}${m.newRecord ? ' p-end--record' : ''}`, `<header class="q-hdr q-end__hd"><button class="q-iconbtn" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h2>نتیجهٔ این دست</h2>${soundControl(m.soundOn!==false)}</header>` +
+  return page(`q-end p-end${m.cp?' p-end--badge':''}${m.newRecord ? ' p-end--record' : ''}`, `<header class="q-hdr q-end__hd"><button class="q-iconbtn" data-act="back" aria-label="بازگشت به صفحهٔ قبل">${I.back}</button><h2>این دست تموم شد</h2>${share?`<button class="q-iconbtn" data-act="share-result" aria-label="اشتراک‌گذاری نتیجه" ${m.sharing?'disabled aria-busy="true"':''}>${m.sharing?SPIN:I.share}</button>`:soundControl(m.soundOn!==false)}</header>` +
     `<main class="q-end__main"><section class="p-result" aria-label="نتیجه و رکورد">` +
-    `${headline}<div class="p-result-art" aria-hidden="true">${art}</div><div class="b-final-award"><small>جایزهٔ این دست</small><b>${m.finalReward?finalRewardLabel(m.finalReward):m.reward?.amount>0?fa(m.reward.amount)+' دیجی‌کوین (قبلی)':m.rewardPending?'در حال دریافت نتیجه…':'بدون جایزه'}</b>${m.finalReward?`<span>${m.finalReward.kind==='coin'?m.finalReward.status==='succeeded'?'به موجودی اضافه شد':'واریز در حال پیگیریه':'کدت رو در صفحهٔ جوایز ببین'}</span>`:''}</div><div class="p-result-number"><b>${fa(m.score)}</b><span>حدس درست</span></div>` +
-    `<div class="p-result-stats"><div class="p-result-best"><span>بهترین رکوردت</span><b>${fa(m.best)}</b></div><div class="p-result-streak"><span>استریک تو</span><b>${fa(m.streakDays||0)} <small>روز</small></b></div></div>${m.cp?`<p class="b-end-badge">بالاترین نشان این دست: ${esc(m.cp.title)}</p><button class="b-prizes-link" data-act="result-rewards">مشاهدهٔ جایزه در صفحهٔ جوایز ${I.fwd}</button>`:''}</section>` +
+    `${headline}<div class="p-result-art" aria-hidden="true">${art}</div>${m.finalReward||m.rewardPending||m.reward?.amount>0?`<div class="b-final-award"><small>جایزهٔ این دست</small><b>${m.finalReward?finalRewardLabel(m.finalReward):m.reward?.amount>0?fa(m.reward.amount)+' دیجی‌کوین (قبلی)':m.rewardPending?'در حال دریافت نتیجه…':'بدون جایزه'}</b>${m.finalReward?`<span>${m.finalReward.kind==='coin'?m.finalReward.status==='succeeded'?'به موجودی اضافه شد':'واریز در حال پیگیریه':'کدت رو در صفحهٔ جوایز ببین'}</span>`:''}</div>` : ''}<div class="p-result-number"><b>${fa(m.score)}</b><span>حدس درست</span></div>` +
+    `<div class="p-result-stats"><div class="p-result-best"><span>بهترین رکوردت</span><b>${fa(m.best)}</b></div><button class="p-result-streak" data-act="result-streak" aria-label="مشاهدهٔ حضور روزانه"><span>حضور</span><b>${fa(m.streakDays||0)} <small>روز</small></b></button></div>${m.cp?`<p class="b-end-badge">بالاترین نشان این دست: ${esc(m.cp.title)}</p><button class="b-prizes-link" data-act="result-rewards">مشاهدهٔ جایزه در صفحهٔ جوایز ${I.fwd}</button>`:''}</section>` +
     `${earned}${limit}${m.note || ''}${m.code || ''}${deals}</main>` +
-    `<footer class="q-end__foot">${m.restarting?`<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>`:BTN('q-btn--primary','یه دست دیگه',' data-act="play-again"',I.play)}` +
-    `${share ? (m.sharing?`<button class="q-btn q-btn--secondary" data-act="share-result" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی تصویر…</span></button>`:BTN('q-btn--secondary','اشتراک گذاری با دوستان',' data-act="share-result"',I.share)) : ''}</footer>`,toastHTML(m.toast));
+    `<footer class="q-end__foot">${Number.isFinite(m.playsLeft)?`<small>${fa(m.playsLeft)} شانس داری</small>`:''}${m.restarting?`<button class="q-btn q-btn--primary" data-act="play-again" disabled aria-busy="true">${SPIN}<span>در حال آماده‌سازی…</span></button>`:BTN('q-btn--primary','یه دست دیگه',' data-act="play-again"',I.play)}` +
+    `${BTN('q-btn--secondary','بازگشت به خانه',' data-act="end-home"',I.home)}</footer>`,m.daily+toastHTML(m.toast));
 }
 /** G12.DEALS — the products the player has seen that are discounted now or pay DigiCoin back (data simulated in Play). */
 export function vDeals(m) {
@@ -326,5 +326,5 @@ export function vSystem(v, m) {
 export { L, ICO, SPIN };
 
 export function shareModal(s) {
-  return `<div class="q-scrim q-modal" data-key="share-modal"><section class="q-sheet q-share" role="dialog" aria-modal="true" aria-labelledby="share-title"><button class="q-iconbtn q-sheet__x" data-act="share-close" aria-label="بستن اشتراک‌گذاری">${I.x}</button><h2 id="share-title">دوستات رو به چالش بکش!</h2><img class="q-share-preview" src="${s.url}" alt="امتیاز این دست در قیمت‌شناس، بازی دیجی‌کالا"><p class="p-share-caption">امتیاز این دستت رو با دوستات مقایسه کن!</p><div class="q-share-actions">${s.sending?`<button class="q-btn q-btn--primary" data-act="share-send" disabled aria-busy="true">${SPIN}<span>در حال ارسال…</span></button>`:PRIMARY('ارسال امتیاز و دعوت',' data-act="share-send"',I.share)}<a class="q-btn q-btn--secondary" href="${s.url}" download="gheimat-shenas-digikala.png">${ICO('download',20)}<span>ذخیره تصویر</span></a></div><button class="p-copy-invite" data-act="share-copy-link">${I.share}<span>کپی متن دعوت</span></button>${s.notice?`<p class="p-share-notice" role="status">${esc(s.notice)}</p>`:''}</section></div>`;
+  return `<div class="q-scrim q-modal" data-key="share-modal"><section class="q-sheet q-share" role="dialog" aria-modal="true" aria-labelledby="share-title"><button class="q-iconbtn q-sheet__x" data-act="share-close" aria-label="بستن اشتراک‌گذاری">${I.x}</button><h2 id="share-title">این رکورد، رقیب می‌خواد!</h2><img class="q-share-preview" src="${s.url}" alt="امتیاز این دست در قیمت‌شناس، بازی دیجی‌کالا"><p class="p-share-caption">بفرست برای اون رفیقت که قیمت همه‌چی رو می‌دونه!</p><div class="q-share-actions">${s.sending?`<button class="q-btn q-btn--primary" data-act="share-send" disabled aria-busy="true">${SPIN}<span>در حال ارسال…</span></button>`:PRIMARY('فرستادن برای دوستان',' data-act="share-send"',I.share)}<a class="q-btn q-btn--secondary" href="${s.url}" download="gheimat-shenas-digikala.png">${ICO('download',20)}<span>ذخیره تصویر</span></a></div><button class="p-copy-invite" data-act="share-copy-link">${I.share}<span>کپی متن دعوت</span></button>${s.notice?`<p class="p-share-notice" role="status">${esc(s.notice)}</p>`:''}</section></div>`;
 }

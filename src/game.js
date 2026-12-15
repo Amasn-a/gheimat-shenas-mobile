@@ -1,22 +1,22 @@
-import {createJourney} from './journey.mjs?v=yalda-v9-1';
-import { createFeedback, buttonCueFor } from './feedback.mjs?v=yalda-v9-1';
-import { patchHTML } from './dom-patch.mjs?v=yalda-v9-1';
+import {createJourney} from './journey.mjs?v=yalda-v9-2';
+import { createFeedback, buttonCueFor } from './feedback.mjs?v=yalda-v9-2';
+import { patchHTML } from './dom-patch.mjs?v=yalda-v9-2';
 // Player state controller: one authoritative store drives the DOM. Explicit view states with transition guards; run,
 // question and operation identities plus a generation counter make stale responses and timers harmless. The server
 // decides timing, results, money and rewards; this file only renders what the server said and sends guarded intents.
 // Entry: splash → home → first-start practice → explicit play; the loss screen is the one surface for a miss and the continue
 // of the same run; checkpoint rewards are registered with the answer that crosses them, the celebration only continues.
-import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=yalda-v9-1';
-import { api, ApiError, newKey } from './api.js?v=yalda-v9-1';
-import * as clock from './clock.js?v=yalda-v9-1';
-import * as host from './host.js?v=yalda-v9-1';
-import * as motion from './motion.js?v=yalda-v9-1';
-import { DUR } from './durations.js?v=yalda-v9-1';
-import * as V from './views.js?v=yalda-v9-1';
-import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=yalda-v9-1';
-import { createShareCard, GAME_URL } from './share.js?v=yalda-v9-1';
-import { shareCaption, shareStats } from './share-payload.mjs?v=yalda-v9-1';
-import { fa, untilInstant, title, esc } from './fmt.js?v=yalda-v9-1';
+import { activeMarketingCampaign, campaignById, campaignTime } from './marketing-campaign.js?v=yalda-v9-2';
+import { api, ApiError, newKey } from './api.js?v=yalda-v9-2';
+import * as clock from './clock.js?v=yalda-v9-2';
+import * as host from './host.js?v=yalda-v9-2';
+import * as motion from './motion.js?v=yalda-v9-2';
+import { DUR } from './durations.js?v=yalda-v9-2';
+import * as V from './views.js?v=yalda-v9-2';
+import { syncLearningSpotlight, TOUR_STEPS } from './learning-spotlight.js?v=yalda-v9-2';
+import { createShareCard, GAME_URL } from './share.js?v=yalda-v9-2';
+import { shareCaption, shareStats } from './share-payload.mjs?v=yalda-v9-2';
+import { fa, untilInstant, title, esc } from './fmt.js?v=yalda-v9-2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -97,7 +97,7 @@ function homeScreen() {
     boot: b, soundOn: soundIsOn(), balance: S.balance, toast: S.ui.toast, offline: S.ui.offline,
     untilReset: untilInstant(clock.ms(b.quota.resetsAt) - clock.serverNow()),
     historyPage: S.home.page, productsOn: feat('products'), products: S.home.products, historyState: S.home.state,
-    productsRetry:!!S.ui.productsRetry,resumeBusy:!!S.ui.resumeBusy,tabPlayBusy:!!S.ui.tabPlayBusy,appTab: S.home.appTab || 'game', backToOrigin:!!S.home.tabReturnTo, streakInfo: !!S.home.streakInfo, campaignInfo: S.home.campaignInfo, campaignNow: clock.serverNow(),
+    productsRetry:!!S.ui.productsRetry,resumeBusy:!!S.ui.resumeBusy,tabPlayBusy:!!S.ui.tabPlayBusy,today:!!S.ui.today, appTab: S.home.appTab || 'game', backToOrigin:!!S.home.tabReturnTo, streakInfo: !!S.home.streakInfo, campaignInfo: S.home.campaignInfo, campaignNow: clock.serverNow(),
     modal: S.ui.daily && b.dailyReward ? V.dailyModal(b.dailyReward, {...S.ui.daily,nextRewardAt:b.quota.resetsAt,now:clock.serverNow(),canPlay:S.view==='G01.READY'&&!S.ui.offline}) : '',
   });
 }
@@ -187,7 +187,7 @@ function endScreen() {
     'G06.FAILED_END.UNCONFIRMED': V.status('no', 'پرداخت به‌موقع تأیید نشد و ادامه انجام نشد؛ اگه مبلغی کسر شده باشه، خودکار برمی‌گرده.', 'alert'),
     'G06.REFUNDED': V.status('ok', `ادامه ممکن نشد؛ ${fa(cost)} دیجی‌کوین به حسابت برگشت.`, 'check') }[v] || '';
   const R = S.result, code = R && R.campaignCode && R.campaignCode.status !== 'sold_out' ? V.codeCard(R.campaignCode, S.ui.codeState === 'copied') : '';
-  return V.vEnd({ title: newRecord ? 'رکوردتو زدی!' : cp ? 'ترکوندی!' : 'باختی!', score, best: Math.max(R ? R.record : 0, before, score), newRecord,
+  return V.vEnd({ daily:S.ui.daily && S.boot?.dailyReward ? V.dailyModal(S.boot.dailyReward,S.ui.daily) : '', playsLeft:R?.quota?.playsLeft, title: newRecord ? 'رکوردتو زدی!' : cp ? 'ترکوندی!' : 'باختی!', score, best: Math.max(R ? R.record : 0, before, score), newRecord,
     cp, cpIndex: ci, better: cp && cp.comparisonPercent != null ? cp.comparisonPercent : null,   // the checkpoint's own comparisonPercent (config: 50/70/90/99)
     deals: S.end?.products?.items||[], dealsState: S.end ? S.end.state : 'loading',
     note, code, soundOn:soundIsOn(),sharing:!!S.ui.share?.busy, restarting:!!S.ui.restarting, shareable: feat('share'), balance: S.balance, toast: S.ui.toast,
@@ -1061,7 +1061,11 @@ async function lossHome() {
   boot();
 }
 
+function closeToday(){
+  S.ui.today=false;render();refocus('[data-act="today"]');
+}
 function onBack() {
+  if(S.ui.today){closeToday();return true;}
   if(S.ui.share){if(S.ui.share.url)URL.revokeObjectURL(S.ui.share.url);S.ui.share=null;render();return true;}
   if(S.ui.daily){S.ui.daily=null;render();return true;}
   if(S.ui.leave){S.ui.leave=false;render();return true;}
@@ -1262,7 +1266,7 @@ export function init(el) {
   document.addEventListener('visibilitychange', () => {       // backgrounding is not leaving; revalidate on return
     if (document.visibilityState !== 'visible') return;
     clock.resetAfterSleep();
-    if (['G01.READY', 'G01.QUOTA_EXHAUSTED', 'G01.QUOTA_CHECKING'].includes(S.view) && !S.ui.daily) return boot();   // chances re-synced with the server
+    if (['G01.READY', 'G01.QUOTA_EXHAUSTED', 'G01.QUOTA_CHECKING'].includes(S.view) && !S.ui.daily && !S.ui.today) return boot();   // chances re-synced with the server
     if (S.run && inRun(S.view) && !S.ui.cp && !['G03.CORRECT_FEEDBACK', 'G03.WRONG_FEEDBACK', 'G03.TIMEOUT'].includes(S.view)) reconcileRun();
   });
   root.addEventListener('click', onClick);
@@ -1275,7 +1279,7 @@ export function init(el) {
   document.addEventListener('keydown', e => {
     const dialog = root.querySelector('[role="dialog"]:not([data-answer-guide])');
     if (dialog && e.key === 'Escape') {   // safe dismissals only: exit sheet, daily reward, share preview (never a checkpoint or a payment)
-      const x = dialog.querySelector('[data-act="cp-go"]:not([disabled]),[data-act="learn-back"]:not([disabled]),[data-act="leave-no"]:not([disabled]),[data-act="daily-close"]:not([disabled]),[data-act="share-close"]:not([disabled]),[data-act="offer-skip"]:not([disabled]),[data-act="streak-info-close"],[data-act="campaign-close"]');
+      const x = dialog.querySelector('[data-act="cp-go"]:not([disabled]),[data-act="learn-back"]:not([disabled]),[data-act="leave-no"]:not([disabled]),[data-act="today-close"],[data-act="daily-close"]:not([disabled]),[data-act="share-close"]:not([disabled]),[data-act="offer-skip"]:not([disabled]),[data-act="streak-info-close"],[data-act="campaign-close"]');
       if (x) { e.preventDefault(); x.click(); }
       return;
     }
@@ -1304,7 +1308,7 @@ async function homeTab(tab,fromBack=false) {
 }
 function onClick(e) {
   if(e.target.matches('.q-scrim,.q-offerlayer,.q-cp,.l-tour')){
-    const close=e.target.querySelector('[data-act="daily-close"],[data-act="share-close"],[data-act="leave-no"],[data-act="cp-go"],[data-act="learn-back"],[data-act="campaign-close"]');
+    const close=e.target.querySelector('[data-act="today-close"],[data-act="daily-close"],[data-act="share-close"],[data-act="leave-no"],[data-act="cp-go"],[data-act="learn-back"],[data-act="campaign-close"]');
     if(close&&!close.disabled)close.click();return;
   }
   const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
@@ -1317,6 +1321,9 @@ function onClick(e) {
     'nav-game': () => homeTab('game'), 'nav-rewards': () => homeTab('rewards'),
     'tab-play': playFromHomeTab,
     'nav-badges': () => homeTab('badges'), 'nav-products': () => homeTab('products'),
+    today:()=>{S.ui.today=true;render();refocus('[data-act="today-close"]');},
+    'today-close':closeToday,
+    'result-streak':()=>{if(S.boot?.dailyReward){S.ui.daily={phase:'info'};render();focusModal();}},
     'nav-streak': () => openDailyReward(true),
     'streak-info-close': () => { S.home.streakInfo = false; render(); refocus('[data-act="nav-streak"]'); },
     'campaign-open': () => {
@@ -1352,7 +1359,7 @@ function onClick(e) {
     'daily-open': openDailyReward,
     'rewards-more': () => { S.home.rewardLimit = (S.home.rewardLimit || 3) + 10; render(); refocus('[data-act="rewards-more"],[data-act="rewards-less"]'); },
     'rewards-less': () => { S.home.rewardLimit = 3; render(); refocus('[data-act="rewards-more"]'); },
-    'daily-claim': claimDaily, 'daily-check': checkDaily, 'daily-close': () => { S.ui.daily=null;S.home.streakInfo=false;render();refocus('[data-act="nav-streak"],[data-act="daily-open"],[data-act="start"]'); },
+    'daily-claim': claimDaily, 'daily-check': checkDaily, 'daily-close': () => { S.ui.daily=null;S.home.streakInfo=false;render();refocus('[data-act="result-streak"],[data-act="nav-streak"],[data-act="daily-open"],[data-act="start"]'); },
     'streak-play': () => {S.ui.daily=null;S.home.streakInfo=false;if(S.view==='G01.READY')startRun();else render();},
     resume: () => resume(S.boot.activeRun.runId),
     back: () => onBack(),
